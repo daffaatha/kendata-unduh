@@ -1,6 +1,6 @@
 # Halaman unduhan Kendata
 
-Halaman statis (GitHub Pages). Installer ada di GitHub Releases `vantra-id/kendali-data-rilis`.
+Halaman statis (GitHub Pages). Installer ada di GitHub Releases `zelvara-id/kendata-rilis`.
 
 Memperbarui setelah rilis baru (dari folder aplikasi):
 
