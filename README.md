@@ -1,4 +1,4 @@
-# Halaman unduhan Kendali Data
+# Halaman unduhan Kendata
 
 Halaman statis (GitHub Pages). Installer ada di GitHub Releases `vantra-id/kendali-data-rilis`.
 

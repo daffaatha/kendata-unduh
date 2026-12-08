@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unduh Kendali Data</title>
+<title>Unduh Kendata</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <script>var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;</script>
-<meta name="description" content="Kendali Data: aplikasi Windows untuk kepala toko. Rekap penjualan, kontrol stok, biaya, dan laporan laba rugi. Data tetap di komputer Anda.">
+<meta name="description" content="Kendata: aplikasi Windows untuk kepala toko. Rekap penjualan, kontrol stok, biaya, dan laporan laba rugi. Data tetap di komputer Anda.">
 <style>
 :root{color-scheme:light;--hdr:#fff;--accent:#9DB8E8;--accentg:#9AD3B8;--accenty:#EBC585;--accentp:#BDB2E8;--rowl:#D9E1EB;--bg:#E6EBF2;--card:#fff;--line:#C0CBDA;--ink:#14213D;--ink2:#4A5A73;--brand:#2563EB;--brand-d:#1E4FC4;--head:#EAF0F7;--warn-bg:#FFF6E6;--warn-line:#EBCFA8;--ok:#1F7A4D}
 :root[data-theme=dark]{color-scheme:dark;--hdr:#1b212b;--accent:#4a6aa8;--accentg:#3f8a69;--accenty:#9a7a3a;--accentp:#7a6ab0;--rowl:#2b3442;--bg:#12161d;--card:#1b212b;--line:#343e4d;--ink:#e6eaf0;--ink2:#a3afc0;--brand:#3b72e6;--brand-d:#2f5fc8;--head:#232b37;--warn-bg:#33291a;--warn-line:#5c4724;--ok:#8fe0b1}
@@ -34,10 +34,10 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Logo Kendali Data" width="40" height="40"><span class="judul">Kendali Data &middot; oleh Vantra</span><button type="button" id="tema">Mode gelap</button></header>
+<header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata &middot; oleh Zelvara</span><button type="button" id="tema">Mode gelap</button></header>
 <main>
   <section class="card">
-    <h1>Unduh Kendali Data</h1>
+    <h1>Unduh Kendata</h1>
     <p>Aplikasi Windows untuk kepala toko: rekap penjualan, kontrol stok, biaya, dan laporan laba rugi. Berjalan tanpa internet, dan data toko Anda tetap di komputer Anda.</p>
     <div id="terbaru"><p class="muted">Memuat versi terbaru...</p></div>
   </section>
@@ -45,9 +45,9 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
   <section class="card g">
     <h2>Cara memasang</h2>
     <ol>
-      <li>Klik berkas installer <code>KendaliData_&lt;versi&gt;_x64-setup.exe</code> yang sudah terunduh. Perlu Windows 10 atau 11 (64-bit).</li>
+      <li>Klik berkas installer <code>Kendata_&lt;versi&gt;_x64-setup.exe</code> yang sudah terunduh. Perlu Windows 10 atau 11 (64-bit).</li>
       <li>Jika muncul peringatan biru <b>"Windows protected your PC"</b> (di Windows berbahasa Indonesia: <b>"Windows melindungi PC Anda"</b>), klik tulisan kecil <b>More info</b> (<b>Informasi selengkapnya</b>), lalu klik tombol <b>Run anyway</b> (<b>Tetap jalankan</b>).</li>
-      <li>Ikuti proses instalasi hingga selesai, lalu buka <b>Kendali Data</b>.</li>
+      <li>Ikuti proses instalasi hingga selesai, lalu buka <b>Kendata</b>.</li>
       <li>Saat pertama dibuka, aplikasi menampilkan <b>Kode Perangkat</b>. Kirim kode itu ke kami lewat WhatsApp untuk mendapat token aktivasi, lalu tempel di Pengaturan, kartu Lisensi.</li>
     </ol>
     <div class="banner" style="margin-top:12px"><b>Kenapa ada peringatan itu?</b> Windows memberi peringatan pada setiap aplikasi baru yang belum banyak diunduh dan belum memakai tanda tangan digital berbayar. Itu bukan tanda ada virus. Aplikasi ini bekerja tanpa internet, tidak mengirim data penjualan Anda ke mana pun, dan berkas yang Anda unduh bisa dicocokkan dengan sidik jari (SHA-256) di atas.</div>
@@ -72,13 +72,13 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
     <div id="daftar" style="margin-top:12px"><p class="muted">Memuat daftar versi...</p></div>
   </section>
 </main>
-<footer><a href="https://vantra-id.github.io/vantra-web/">Vantra</a> &middot; <a href="mailto:vantra.apps@gmail.com">vantra.apps@gmail.com</a> &middot; &copy; 2026 Vantra &middot; Kendali Data</footer>
+<footer><p><a href="syarat-privasi.html">Syarat dan Privasi</a> &middot; <a href="lisensi.html">Lisensi dan Hak Cipta</a> &middot; <a href="pihak-ketiga.html">Pihak Ketiga</a></p><a href="https://vantra-id.github.io/vantra-web/">Zelvara</a> &middot; <a href="mailto:vantra.apps@gmail.com">vantra.apps@gmail.com</a> &middot; &copy; 2026 Zelvara &middot; Kendata</footer>
 <script>
 function labelTema(){document.getElementById('tema').textContent=document.documentElement.dataset.theme==='dark'?'Mode terang':'Mode gelap'}
 document.getElementById('tema').onclick=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}labelTema()};
 labelTema();
 var WA='628997194242';
-document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo, saya ingin mengaktifkan Kendali Data.\n\nNama: \nNama toko: \nKode Perangkat: ');
+document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo, saya ingin mengaktifkan Kendata.\n\nNama: \nNama toko: \nKode Perangkat: ');
 function ukuran(b){return (b/1048576).toFixed(0)+' MB'}
 function tgl(s){return new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
