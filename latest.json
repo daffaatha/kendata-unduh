@@ -1,11 +1,11 @@
 {
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVGg1b1FwTGRIdEtyWnhFSFQrSnlDSmJ3UXNnZDZCdDlZLzlBOCt6alZHWlZ6Nm1SbjFBd3dxMXlCazFZUktNd29UNUQ0dmQ5K2NRTDY4cWhNTEd5MUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDY2NjI2CWZpbGU6S2VuZGF0YV8xLjAuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjAKeTIwWkxKeHlYd0NRSm54WHJkWTFyU3MrNmZodlJnTlVHay9tNm1WajZXdmNXVU15bFd2dVRKMEdOa3VwWklEaDdPbjcvalZTYTZXaFRUOGR1YWp4QXc9PQo=",
-                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.0/Kendata_1.0.0_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVHVrUE9ZdVpOWnhMUlZlOWpmbExKY3lGaHZhUnhQTGtvbGdsT3lGTHc0ckRRNjh4UUVxdkY4OXo5SFpZMFBMdTQ1cHJvUnkxNnppOFp1aTNtNUhpUEFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDgyNTc4CWZpbGU6S2VuZGF0YV8xLjAuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjEKREU3K3lya3BET1NBQzRDdUdPYmV5UnM1ZDdGSk1zSnVFNEU1TVlQMmM2T0Z3VFpEOFNmck1JQVFWbFFQM2t2VjZuVGExQlVtUUpTNnRscDg5TEtIQnc9PQo=",
+                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.1/Kendata_1.0.1_x64-setup.exe"
                                          }
                   },
-    "pub_date":  "2026-12-12T09:10:26Z",
-    "version":  "1.0.0",
-    "notes":  "Rilis 1.0.0: saklar fitur subsidi, kolom Barcode dan scan beruntun, penguatan keamanan lisensi, harga baru."
+    "pub_date":  "2026-12-12T13:36:18Z",
+    "version":  "1.0.1",
+    "notes":  "Rilis 1.0.1: layar masuk memberi tahu bila Mode Latihan masih menyala dan menyediakan tombol untuk keluar dari latihan."
 }

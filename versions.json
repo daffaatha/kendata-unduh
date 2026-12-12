@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.1",
+   "date": "2026-12-12T13:37:55Z",
+   "size": 137445937,
+   "notes": "Rilis 1.0.1: layar masuk memberi tahu bila Mode Latihan masih menyala dan menyediakan tombol untuk keluar dari latihan.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.1/Kendata_1.0.1_x64-setup.exe",
+   "sha256": "0e063ea47fa24ffa8a28eb7876c12b6b2b838c87ae3efc99dfbc78f54b6bf935"
+  },
+  {
    "version": "1.0.0",
    "date": "2026-12-12T09:51:39Z",
    "size": 137442263,
