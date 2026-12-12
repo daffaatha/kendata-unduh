@@ -29,12 +29,24 @@ th{background:var(--head);text-align:left;padding:9px 10px}td{padding:9px 10px;b
 .banner{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:10px;padding:10px 14px;font-size:14px}
 details summary{cursor:pointer;font-weight:600}
 code{background:var(--head);padding:1px 6px;border-radius:5px;word-break:break-all}
-#tema{margin-left:auto;font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+#tema{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+header nav{margin-left:auto}header nav a{color:#fff;font-weight:600;text-decoration:none;padding:7px 10px;border-radius:8px}header nav a:hover{background:#1b2a42}
+html{scroll-behavior:smooth}#harga,#cara-berlangganan{scroll-margin-top:12px}
+.paket{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:12px}
+.paket .kartu{background:var(--card);border:2px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:16px;display:flex;flex-direction:column}
+.paket .kartu.g{border-top-color:var(--accentg)}.paket .kartu.y{border-top-color:var(--accenty)}.paket .kartu.p{border-top-color:var(--accentp)}
+.paket h3{margin:0 0 6px;font-size:17px}.paket .rp{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paket .per{font-size:14px;color:var(--ink2);font-weight:400}.paket ul{padding-left:18px;font-size:14px;margin-top:10px}
+.hemat{align-self:flex-start;margin-top:6px;background:var(--head);border:2px solid var(--line);border-radius:10px;padding:3px 10px;font-size:13px;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums}.hemat:empty{display:none}
+.normal{display:block;min-height:1.3em;font-size:15px;color:var(--ink2);text-decoration:line-through;font-variant-numeric:tabular-nums;white-space:nowrap}.normal:empty{display:none}
+.langkah{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:l}
+.langkah li{counter-increment:l;background:var(--head);border:2px solid var(--rowl);border-radius:10px;padding:12px 14px;margin:0}
+.langkah li::before{content:counter(l);display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--card);border:2px solid var(--line);font-weight:700;margin-right:8px}
 footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata &middot; oleh Zelvara</span><button type="button" id="tema">Mode gelap</button></header>
+<header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata &middot; oleh Zelvara</span><nav aria-label="Menu halaman"><a href="#harga">Harga</a></nav><button type="button" id="tema">Mode gelap</button></header>
 <main>
   <section class="card">
     <h1>Unduh Kendata</h1>
@@ -48,13 +60,69 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
       <li>Klik berkas installer <code>Kendata_&lt;versi&gt;_x64-setup.exe</code> yang sudah terunduh. Perlu Windows 10 atau 11 (64-bit).</li>
       <li>Jika muncul peringatan biru <b>"Windows protected your PC"</b> (di Windows berbahasa Indonesia: <b>"Windows melindungi PC Anda"</b>), klik tulisan kecil <b>More info</b> (<b>Informasi selengkapnya</b>), lalu klik tombol <b>Run anyway</b> (<b>Tetap jalankan</b>).</li>
       <li>Ikuti proses instalasi hingga selesai, lalu buka <b>Kendata</b>.</li>
-      <li>Saat pertama dibuka, aplikasi menampilkan <b>Kode Perangkat</b>. Kirim kode itu ke kami lewat WhatsApp untuk mendapat token aktivasi, lalu tempel di Pengaturan, kartu Lisensi.</li>
+      <li>Saat pertama dibuka, aplikasi menampilkan <b>Kode Perangkat</b>. Klik <b>Coba gratis</b> untuk memakai semua fitur selama 7 hari. Setelah itu lihat <a href="#harga">Harga</a> dan <a href="#cara-berlangganan">Cara berlangganan</a>.</li>
     </ol>
     <div class="banner" style="margin-top:12px"><b>Kenapa ada peringatan itu?</b> Windows memberi peringatan pada setiap aplikasi baru yang belum banyak diunduh dan belum memakai tanda tangan digital berbayar. Itu bukan tanda ada virus. Aplikasi ini bekerja tanpa internet, tidak mengirim data penjualan Anda ke mana pun, dan berkas yang Anda unduh bisa dicocokkan dengan sidik jari (SHA-256) di atas.</div>
     <div class="row">
-      <a class="btn o" id="wa" href="#" rel="noopener">Minta token aktivasi via WhatsApp</a>
+      <a class="btn o" href="#harga">Lihat harga dan paket</a>
     </div>
-    <p class="muted">Ada uji coba gratis 3, 5, atau 7 hari. Tanyakan lewat WhatsApp.</p>
+  </section>
+
+  <!-- HARGA: angka harga di sini HARUS sama dengan paket di panel server lisensi. Ubah hanya di objek HARGA pada skrip di bawah halaman. -->
+  <section class="card y" id="harga">
+    <h2>Harga</h2>
+    <p>Pilih paket yang cocok untuk toko Anda. Semua paket memakai semua fitur yang sama. Satu kode untuk satu toko dan satu komputer.</p>
+    <noscript><p class="banner">Harga tampil bila JavaScript aktif. Atau tanyakan lewat WhatsApp.</p></noscript>
+    <div class="paket">
+      <div class="kartu g" data-paket="coba">
+        <h3>Coba Gratis 7 Hari</h3>
+        <div class="rp"><span data-harga="coba"></span></div>
+        <ul>
+          <li>Unduh dan pasang, lalu klik <b>Coba gratis</b> di aplikasi.</li>
+          <li>Setelah 7 hari, aplikasi menjadi <b>baca-saja</b>. Data Anda tidak hilang.</li>
+        </ul>
+      </div>
+      <div class="kartu" data-paket="bulanan">
+        <h3>Bulanan</h3>
+        <span class="normal" data-normal="bulanan"></span>
+        <div class="rp"><span data-harga="bulanan"></span></div>
+        <span class="per">per bulan</span>
+        <span class="hemat" data-hemat="bulanan"></span>
+        <ul><li>Cocok untuk mencoba lebih lama atau toko musiman.</li><li>Perpanjang kapan saja dari aplikasi.</li></ul>
+      </div>
+      <div class="kartu p" data-paket="tigaBulan">
+        <h3>3 Bulan</h3>
+        <span class="normal" data-normal="tigaBulan"></span>
+        <div class="rp"><span data-harga="tigaBulan"></span></div>
+        <span class="hemat" data-hemat="tigaBulan"></span>
+        <ul><li>Dibayar sekali untuk 3 bulan.</li></ul>
+      </div>
+      <div class="kartu y" data-paket="lifetime" hidden style="display:none"><!-- Lifetime ditunda: hapus hidden dan style saat siap dijual -->
+        <h3>Lifetime</h3>
+        <span class="normal" data-normal="lifetime"></span>
+        <div class="rp"><span data-harga="lifetime"></span></div>
+        <span class="per">sekali bayar</span>
+        <span class="hemat" data-hemat="lifetime"></span>
+        <ul><li>Dipakai tanpa batas waktu.</li><li>Pembaruan versi baru gratis selama 1 tahun sejak lisensi dibuat. Sesudahnya aplikasi tetap berjalan, hanya tanpa tawaran pembaruan. Rincian di <a href="lisensi.html">Lisensi</a> dan <a href="syarat-privasi.html">Syarat</a>.</li></ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:12px" id="catatanPromo"></p>
+    <p class="muted"><b>Bayar lewat:</b> QRIS dan e-wallet.</p>
+  </section>
+
+  <section class="card" id="cara-berlangganan">
+    <h2>Cara berlangganan</h2>
+    <ol class="langkah">
+      <li><b>Unduh dan pasang</b><br>Unduh Kendata di atas, lalu pasang di komputer Windows Anda.</li>
+      <li><b>Coba gratis 7 hari</b><br>Buka aplikasi dan klik <b>Coba gratis</b>. Tidak perlu membayar.</li>
+      <li><b>Klik Perpanjang</b><br>Di aplikasi klik <b>Perpanjang</b>, pilih paket, bayar lewat QRIS atau e-wallet. Aktif otomatis, tanpa token.</li>
+    </ol>
+    <div class="banner" style="margin-top:12px"><b>Masa tenggang 7 hari.</b> Bila langganan berakhir, Anda masih punya 7 hari untuk memperpanjang. Setelah itu aplikasi menjadi baca-saja: Anda tetap bisa melihat, mengekspor laporan, dan membuat backup. Data tidak dihapus.</div>
+    <p><b>Data Anda tidak pernah dikirim ke kami.</b> Data penjualan, stok, dan biaya tetap di komputer Anda.</p>
+    <div class="row">
+      <a class="btn o" id="wa" href="#" rel="noopener">Tanya atau sampaikan pengaduan via WhatsApp</a>
+    </div>
+    <p class="muted">WhatsApp hanya untuk pertanyaan dan pengaduan. Berlangganan dilakukan di dalam aplikasi.</p>
   </section>
 
   <section class="card p">
@@ -62,7 +130,7 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
     <ul>
       <li>Data penjualan, stok, dan biaya <b>tidak pernah dikirim</b> ke server kami.</li>
       <li>Koneksi internet hanya untuk memeriksa pembaruan versi.</li>
-      <li>Aktivasi dilakukan manual lewat Kode Perangkat dan token.</li>
+      <li>Perpanjangan langganan dibayar lewat QRIS atau e-wallet dari dalam aplikasi.</li>
     </ul>
   </section>
 
@@ -77,8 +145,32 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
 function labelTema(){document.getElementById('tema').textContent=document.documentElement.dataset.theme==='dark'?'Mode terang':'Mode gelap'}
 document.getElementById('tema').onclick=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}labelTema()};
 labelTema();
+// HARGA: SEMUA angka harga ada di objek ini dan HARUS sama dengan paket di panel server lisensi.
+// Dua fase otomatis: promo (hari 1-30 sejak PROMO_MULAI) lalu reguler (hari ke-31 dst).
+var HARGA={
+  promo:{coba:0,bulanan:50000,tigaBulan:135000,lifetime:2000000},
+  reguler:{coba:0,bulanan:75000,tigaBulan:200000,lifetime:3000000}
+};
+// Format 'YYYY-MM-DD'. Kosong = tampil fase promo tanpa tanggal.
+var PROMO_MULAI='';
+var DURASI_PROMO_HARI=30;
+var BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function rp(n){return n===0?'Rp 0':'Rp '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function tgl(d){return d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear()}
+var fase='promo',akhir=null;
+if(PROMO_MULAI){
+  var p=PROMO_MULAI.split('-'),mulai=new Date(+p[0],+p[1]-1,+p[2]);
+  akhir=new Date(mulai.getFullYear(),mulai.getMonth(),mulai.getDate()+DURASI_PROMO_HARI-1);
+  var n=new Date(),hariIni=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  if(hariIni>akhir)fase='reguler';
+}
+var H=HARGA[fase];
+Array.prototype.forEach.call(document.querySelectorAll('[data-harga]'),function(e){e.textContent=rp(H[e.getAttribute('data-harga')])});
+Array.prototype.forEach.call(document.querySelectorAll('[data-normal]'),function(e){var k=e.getAttribute('data-normal');e.textContent=(fase==='promo'&&HARGA.reguler[k]>H[k])?rp(HARGA.reguler[k]):''});
+Array.prototype.forEach.call(document.querySelectorAll('[data-hemat]'),function(e){var k=e.getAttribute('data-hemat'),r=HARGA.reguler[k];e.textContent=(fase==='promo'&&r>H[k])?'Hemat '+Math.round((r-H[k])/r*100)+'%':''});
+document.getElementById('catatanPromo').textContent=fase!=='promo'?'':(akhir?'Harga promo peluncuran sampai '+tgl(akhir)+'.':'Harga promo peluncuran, jumlah terbatas.');
 var WA='628997194242';
-document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo, saya ingin mengaktifkan Kendata.\n\nNama: \nNama toko: \nKode Perangkat: ');
+document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo, saya ingin bertanya tentang Kendata.\n\nNama: \nNama toko: \nPertanyaan/pengaduan: ');
 function ukuran(b){return (b/1048576).toFixed(0)+' MB'}
 function tgl(s){return new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

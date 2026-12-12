@@ -1,12 +1,12 @@
 {
  "versions": [
   {
-   "version": "0.2.20",
-   "date": "2026-12-10T10:33:21Z",
-   "size": 137354238,
-   "notes": "Data pembeli barang subsidi, batas beli per kelompok, pilih pembeli terdaftar, perbaikan warna tabel tema gelap.",
-   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v0.2.20/Kendata_0.2.20_x64-setup.exe",
-   "sha256": "e152f042aca36941491b89cd1eb8bdfac8c13d373dfed9dfeca4559ab96c0c6c"
+   "version": "1.0.0",
+   "date": "2026-12-12T09:51:39Z",
+   "size": 137442263,
+   "notes": "Rilis 1.0.0: saklar fitur subsidi, kolom Barcode dan scan beruntun, penguatan keamanan lisensi, harga baru.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.0/Kendata_1.0.0_x64-setup.exe",
+   "sha256": "6433b19b1e204e3e4522354d656acb2c17dc4ba4e06862706ff450fba4d40d00"
   }
  ]
 }
