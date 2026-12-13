@@ -1,11 +1,11 @@
 {
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVHVrUE9ZdVpOWnhMUlZlOWpmbExKY3lGaHZhUnhQTGtvbGdsT3lGTHc0ckRRNjh4UUVxdkY4OXo5SFpZMFBMdTQ1cHJvUnkxNnppOFp1aTNtNUhpUEFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDgyNTc4CWZpbGU6S2VuZGF0YV8xLjAuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjEKREU3K3lya3BET1NBQzRDdUdPYmV5UnM1ZDdGSk1zSnVFNEU1TVlQMmM2T0Z3VFpEOFNmck1JQVFWbFFQM2t2VjZuVGExQlVtUUpTNnRscDg5TEtIQnc9PQo=",
-                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.1/Kendata_1.0.1_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVG1uM1Rhc2hETExTOHFaTmNMR2ZqcS9hbGtldjduUEdUK3lKam1hUTV6Y09kOG8yVUNtQ2dyTWNnMWxDZXdSWFZYUHczdmdwdUtaYUQ1RW9lK3U3NFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTU2MTg3CWZpbGU6S2VuZGF0YV8xLjAuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjIKTVo3V0Z5bTZvTjNkVktUMVRiQ1d4MFdNU1EvRGpwczRNcllxTlpQTHRNdUJ6VElZemphdTVVa3U4TWtsTWphVjV3UnEyeHpkQU95Qms0TEtmU0VBQWc9PQo=",
+                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.2/Kendata_1.0.2_x64-setup.exe"
                                          }
                   },
-    "pub_date":  "2026-12-12T13:36:18Z",
-    "version":  "1.0.1",
-    "notes":  "Rilis 1.0.1: layar masuk memberi tahu bila Mode Latihan masih menyala dan menyediakan tombol untuk keluar dari latihan."
+    "pub_date":  "2026-12-13T10:03:07Z",
+    "version":  "1.0.2",
+    "notes":  "Rilis 1.0.2: kode voucer masa gratis (berlaku sampai tanggal tertentu) dan kolom voucer di layar Perpanjang sebelum memilih paket."
 }

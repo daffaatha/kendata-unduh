@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.2",
+   "date": "2026-12-13T10:04:29Z",
+   "size": 137442033,
+   "notes": "Rilis 1.0.2: kode voucer masa gratis (berlaku sampai tanggal tertentu) dan kolom voucer di layar Perpanjang sebelum memilih paket.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.2/Kendata_1.0.2_x64-setup.exe",
+   "sha256": "55e50031015b1c34dc392933a6a92acec5413c7a103b35b30fc47474a8e14050"
+  },
+  {
    "version": "1.0.1",
    "date": "2026-12-12T13:37:55Z",
    "size": 137445937,
