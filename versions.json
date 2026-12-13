@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.4",
+   "date": "2026-12-13T16:28:52Z",
+   "size": 137443309,
+   "notes": "Rilis 1.0.4: lisensi lama komputer dipulihkan saat uji coba sudah pernah dipakai, sehingga tombol Perpanjang muncul.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.4/Kendata_1.0.4_x64-setup.exe",
+   "sha256": "40ba6c0f9ff9a28d314313a9e028a0e965d53444147275fe141c1b70343931cc"
+  },
+  {
    "version": "1.0.3",
    "date": "2026-12-13T15:41:43Z",
    "size": 137467090,
