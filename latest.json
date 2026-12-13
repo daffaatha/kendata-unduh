@@ -1,11 +1,11 @@
 {
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVG1uM1Rhc2hETExTOHFaTmNMR2ZqcS9hbGtldjduUEdUK3lKam1hUTV6Y09kOG8yVUNtQ2dyTWNnMWxDZXdSWFZYUHczdmdwdUtaYUQ1RW9lK3U3NFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTU2MTg3CWZpbGU6S2VuZGF0YV8xLjAuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjIKTVo3V0Z5bTZvTjNkVktUMVRiQ1d4MFdNU1EvRGpwczRNcllxTlpQTHRNdUJ6VElZemphdTVVa3U4TWtsTWphVjV3UnEyeHpkQU95Qms0TEtmU0VBQWc9PQo=",
-                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.2/Kendata_1.0.2_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVGx2WXNDOGNsZnNtc0VzSDR6ZXdMaHcwWC9XV1NJM2tZcVMrTlRHNU9GTFh6RFhYWGsvZU55dXk4ZmRlVWRHSTVzT28yMG5NQTVxSk8xOXloSTRuQ0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTc2NDM4CWZpbGU6S2VuZGF0YV8xLjAuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjMKV3pxQmpBOEVNNkNXY3E5RnA0T3ZRVC90NENXOWlWaWVLUVBzU2xiQmEyeCt4bmlNN0svQmFlMjMxUVF0TlJybk1WWVhCb0xIdDZCVnhjZEczSU9iQ2c9PQo=",
+                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.3/Kendata_1.0.3_x64-setup.exe"
                                          }
                   },
-    "pub_date":  "2026-12-13T10:03:07Z",
-    "version":  "1.0.2",
-    "notes":  "Rilis 1.0.2: kode voucer masa gratis (berlaku sampai tanggal tertentu) dan kolom voucer di layar Perpanjang sebelum memilih paket."
+    "pub_date":  "2026-12-13T15:40:38Z",
+    "version":  "1.0.3",
+    "notes":  "Rilis 1.0.3: Ajak Teman dengan tukar poin (harga 40/105 dan 30/75, bulan gratis 1 dan 3 Bulan) dan perbaikan tampilan voucer gratis."
 }

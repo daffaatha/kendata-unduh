@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.3",
+   "date": "2026-12-13T15:41:43Z",
+   "size": 137467090,
+   "notes": "Rilis 1.0.3: Ajak Teman dengan tukar poin (harga 40/105 dan 30/75, bulan gratis 1 dan 3 Bulan) dan perbaikan tampilan voucer gratis.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.3/Kendata_1.0.3_x64-setup.exe",
+   "sha256": "fd7a156e63e484c0b13b014f267a241bd95535729215ed2748b64c3a84825c04"
+  },
+  {
    "version": "1.0.2",
    "date": "2026-12-13T10:04:29Z",
    "size": 137442033,
