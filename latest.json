@@ -1,11 +1,11 @@
 {
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVHRUSVBad2I4YUl5Q29IWGtwUFlIaWhDclFrS3lFRXV3NDNLUVd3b283cjZNdk5FQStDY09pUzlsdWFyeWR0NkFXQzdhaHR4bFFxc1V3Q09Sdm1VQ1FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTc5MjYwCWZpbGU6S2VuZGF0YV8xLjAuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjQKRGhTczd5UzJyNDMwaU5vYjQ4T3lSQVBqM2tmU25CdllJVXNNdlU4dWlmNE5USlFrcTFnLzNNcVVvMWZsWEtEYkYxNDRaSTluSklUWVRvRCtCc0JLQ0E9PQo=",
-                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.4/Kendata_1.0.4_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVGdDdkhEMGVSeVZyWFdXZXpsdzRxTTZNQ3RVdGZodVMzYTRuMEFzMlphL3RMOHJicXJjQ1oyTWRCUzVIVWFEbTdKNWlEUHo1cTJTN1lPcmt1VFBPM1FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTA0MzY3CWZpbGU6S2VuZGF0YV8xLjAuNV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjUKT0JMRmZTODVRVTZYSlJaUTY4eCtTWlhXcy9yZmptT2ltODFJeTNQNS91ak5vaU5VZk9XRUVLR3dhR1RwV0tmOGFjU1FtbmFzcjM3UDBMb1A0UTdWQWc9PQo=",
+                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.5/Kendata_1.0.5_x64-setup.exe"
                                          }
                   },
-    "pub_date":  "2026-12-13T16:27:41Z",
-    "version":  "1.0.4",
-    "notes":  "Rilis 1.0.4: lisensi lama komputer dipulihkan saat uji coba sudah pernah dipakai, sehingga tombol Perpanjang muncul."
+    "pub_date":  "2026-12-17T10:46:07Z",
+    "version":  "1.0.5",
+    "notes":  "Rilis 1.0.5: perbaikan layar hitam saat impor Excel, layar tidak melompat saat mengisi tanggal, pemberitahuan NIK/KK, dan barang subsidi bawaan baru."
 }

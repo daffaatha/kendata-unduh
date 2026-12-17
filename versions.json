@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.5",
+   "date": "2026-12-17T10:47:21Z",
+   "size": 137441387,
+   "notes": "Rilis 1.0.5: perbaikan layar hitam saat impor Excel, layar tidak melompat saat mengisi tanggal, pemberitahuan NIK/KK, dan barang subsidi bawaan baru.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.5/Kendata_1.0.5_x64-setup.exe",
+   "sha256": "e47c08459eaa92eb4c5da687db7138e4c22f426e648552b663ddca0cc73b83f5"
+  },
+  {
    "version": "1.0.4",
    "date": "2026-12-13T16:28:52Z",
    "size": 137443309,
