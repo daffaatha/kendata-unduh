@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.6",
+   "date": "2026-12-17T14:22:45Z",
+   "size": 137465670,
+   "notes": "Impor Satu File (banyak sheet), tunjuk sendiri baris judul kolom Excel, dan tombol Bantuan di tiap halaman.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.6/Kendata_1.0.6_x64-setup.exe",
+   "sha256": "8a3a27eb7d2e52aee3a304a8475721cec620ee58d1643990f3430e9bee89839c"
+  },
+  {
    "version": "1.0.5",
    "date": "2026-12-17T10:47:21Z",
    "size": 137441387,
