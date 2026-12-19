@@ -226,6 +226,7 @@ function frame(t){var W=vp.clientWidth,H=vp.clientHeight,base=Math.min(W/820,H/5
   if(o.tap!==null){var tp=t>=o.tap&&t<o.tap+.6;if(tp!==o.e.classList.contains('tap'))o.e.classList.toggle('tap',tp)}})}
 var t=0,last=performance.now();
 function tick(n){var dt=(n-last)/1000;last=n;if(dt>.5)dt=0;t+=dt;if(t>=L)t-=L;frame(t);requestAnimationFrame(tick)}
+if(/[?&]manual=1/.test(location.search)){window.__seek=frame;frame(0);return}
 var m=/[?&]t=([\d.]+)/.exec(location.search);if(m){frame(+m[1]);return}
 frame(0);requestAnimationFrame(tick);
 })();
