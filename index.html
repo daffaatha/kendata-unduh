@@ -42,11 +42,17 @@ html{scroll-behavior:smooth}#harga,#cara-berlangganan{scroll-margin-top:12px}
 .langkah{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:l}
 .langkah li{counter-increment:l;background:var(--head);border:2px solid var(--rowl);border-radius:10px;padding:12px 14px;margin:0}
 .langkah li::before{content:counter(l);display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--card);border:2px solid var(--line);font-weight:700;margin-right:8px}
+
+.beli label{display:block;font-weight:600;margin:12px 0 4px}
+.beli input,.beli select{width:100%;max-width:420px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px}
+.beli .hasil{margin-top:16px}.beli .qr svg{width:220px;height:220px;background:#fff;padding:8px;border-radius:12px;border:2px solid var(--line)}
+.beli .angka{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.beli .err{color:#b42318;font-weight:600;margin-top:10px}.beli .ok{color:var(--ok);font-weight:700}
+.beli button[disabled]{opacity:.6;cursor:wait}
 footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata</span><nav aria-label="Menu halaman"><a href="#beranda">Beranda</a><a href="#unduh">Unduh</a><a href="#harga">Harga</a></nav><button type="button" id="tema">Mode gelap</button></header>
+<header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata</span><nav aria-label="Menu halaman"><a href="#beranda">Beranda</a><a href="#unduh">Unduh</a><a href="#harga">Harga</a><a href="#beli">Beli</a></nav><button type="button" id="tema">Mode gelap</button></header>
 <section id='beranda' aria-label='Animasi cara memakai Kendata'>
 <style>
 #beranda .vp{position:relative;overflow:hidden;height:510px;border-bottom:2px solid var(--line);background:radial-gradient(60% 70% at 10% 0%,rgba(157,184,232,.45),transparent 70%),radial-gradient(55% 65% at 100% 100%,rgba(154,211,184,.35),transparent 70%),radial-gradient(40% 50% at 90% 5%,rgba(189,178,232,.28),transparent 70%),#E6EBF2;pointer-events:none;user-select:none;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:#14213D}
@@ -303,6 +309,25 @@ frame(0);requestAnimationFrame(tick);
     <p class="muted"><b>Bayar lewat:</b> QRIS dan e-wallet.</p>
   </section>
 
+  <section class="card g beli" id="beli">
+    <h2>Beli atau perpanjang di situs</h2>
+    <p>Sudah memasang Kendata dan mencoba gratis? Perpanjang langganan di sini. Isi <b>Kode Perangkat</b> (ada di layar Lisensi aplikasi), pilih paket dan cara bayar. Setelah lunas, buka aplikasi: langganan aktif otomatis.</p>
+    <form id="fbeli" autocomplete="off">
+      <label for="bdev">Kode Perangkat</label>
+      <input id="bdev" name="device" maxlength="64" placeholder="contoh: AB12-CD34-EF56-0789" required>
+      <label for="bplan">Paket</label>
+      <select id="bplan" required><option value="">Memuat paket...</option></select>
+      <label for="bmet">Cara bayar</label>
+      <select id="bmet" required><option value="">Memuat...</option></select>
+      <label for="bvou">Kode voucer (boleh dikosongkan)</label>
+      <input id="bvou" maxlength="64">
+      <div class="row"><button class="btn" id="bgo" type="submit" disabled>Buat tagihan</button></div>
+    </form>
+    <div class="err" id="berr" role="alert"></div>
+    <div class="hasil" id="bhasil" aria-live="polite"></div>
+    <p class="muted">Pembayaran diproses oleh Duitku. Kami tidak menyimpan data kartu atau rekening Anda, dan tidak ada data toko yang dikirim ke sini.</p>
+  </section>
+
   <section class="card" id="cara-berlangganan">
     <h2>Cara berlangganan</h2>
     <ol class="langkah">
@@ -385,6 +410,41 @@ fetch('versions.json',{cache:'no-cache'}).then(function(r){return r.json()}).the
   var h='<p>Daftar versi belum bisa dimuat. Hubungi kami lewat WhatsApp.</p>';
   document.getElementById('terbaru').innerHTML=h;document.getElementById('daftar').innerHTML=h;
 });
+</script>
+<script src="qr.js"></script>
+<script>
+(function(){
+var API='https://lisensi.zelvara.my.id';if(location.hostname==='127.0.0.1'){var m0=/[?&]api=([^&]+)/.exec(location.search);if(m0)API=decodeURIComponent(m0[1])}var $=function(i){return document.getElementById(i)};
+var f=$('fbeli'),go=$('bgo'),err=$('berr'),out=$('bhasil'),timer=null;
+function rp(n){return 'Rp '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function opt(sel,val,txt){var o=document.createElement('option');o.value=val;o.textContent=txt;sel.appendChild(o)}
+function show(msg){err.textContent=msg||''}
+function j(url,body){return fetch(API+url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw new Error(d.detail||'Permintaan gagal. Coba lagi.');return d})})}
+j('/v1/plans').then(function(d){
+  var p=$('bplan'),m=$('bmet');p.textContent='';m.textContent='';
+  d.plans.forEach(function(x){if(x.code==='lifetime')return;opt(p,x.code,x.name+' - '+rp(x.price))});
+  d.methods.forEach(function(x){opt(m,x.code,x.name)});
+  go.disabled=false;
+}).catch(function(){show('Pembayaran lewat situs belum bisa dipakai saat ini. Silakan bayar lewat tombol Perpanjang di aplikasi.');$('bplan').textContent='';$('bmet').textContent=''});
+function line(parent,label,value,cls){var d=document.createElement('p');d.appendChild(document.createTextNode(label+' '));var b=document.createElement('b');b.textContent=value;if(cls)b.className=cls;d.appendChild(b);parent.appendChild(d)}
+function render(inv,dev){
+  out.textContent='';clearTimeout(timer);
+  line(out,'Tagihan:',inv.ref);line(out,'Jumlah bayar:',rp(inv.amount),'angka');
+  if(inv.qr_string&&window.qrcode){var q=window.qrcode(0,'M');q.addData(inv.qr_string);q.make();var w=document.createElement('div');w.className='qr';w.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});out.appendChild(w);var t=document.createElement('p');t.textContent='Buka aplikasi bank atau e-wallet, pilih Scan QR, lalu arahkan ke kode di atas.';out.appendChild(t)}
+  if(inv.va_number)line(out,'Nomor Virtual Account:',inv.va_number,'angka');
+  if(inv.pay_url){var a=document.createElement('a');a.className='btn';a.href=inv.pay_url;a.rel='noopener';a.textContent='Lanjut ke halaman pembayaran';out.appendChild(a)}
+  var st=document.createElement('p');st.id='bstatus';st.textContent='Menunggu pembayaran...';out.appendChild(st);
+  (function poll(){j('/v1/web/invoices/'+encodeURIComponent(inv.ref)+'?device='+encodeURIComponent(dev)).then(function(s){
+    if(s.status==='paid'){st.className='ok';st.textContent='Pembayaran berhasil. Buka aplikasi Kendata, langganan aktif otomatis.';return}
+    if(s.status==='expired'||s.status==='cancelled'){st.textContent='Tagihan sudah tidak berlaku. Buat tagihan baru bila masih ingin membayar.';return}
+    timer=setTimeout(poll,5000)}).catch(function(){timer=setTimeout(poll,8000)})})();
+}
+f.addEventListener('submit',function(e){
+  e.preventDefault();show('');out.textContent='';var dev=$('bdev').value.trim();
+  go.disabled=true;go.textContent='Memproses...';
+  j('/v1/web/invoices',{device:dev,plan:$('bplan').value,method:$('bmet').value,voucher_code:$('bvou').value.trim()||null}).then(function(inv){render(inv,dev)}).catch(function(x){show(x.message)}).then(function(){go.disabled=false;go.textContent='Buat tagihan'});
+});
+})();
 </script>
 </body>
 </html>
