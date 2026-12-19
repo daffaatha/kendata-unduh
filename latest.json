@@ -1,11 +1,11 @@
 {
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVHJNL0Z6bTRDMkh6b21yWUoydlFJRERjWkljaEUxK25HRXhLWnlXTEVzcjdPY0lyOVlaYzAvOXBVWDJDeklOcDVGWmhKWmtMR0hieWpYSGJMdGZNMGdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjcwNTM2CWZpbGU6S2VuZGF0YV8xLjAuOV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjkKVGJBZHJGcGw3V1ZLaGFYb2JwczZPc1ptWGJrcmhaVWljUFZ3RmhiN0ZzajNjeUNkTld3Yk1WTlZsL3gzajluUGFBYzZ2SmVFREJyTUNaL0x1TGwvRGc9PQo=",
-                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.9/Kendata_1.0.9_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVG1CMGRoaHpBN015aEJTRmZibkdLbUFXdzJGNW9XWUxNelRuWVRKMzF6U3RXVWp0NFJVbHFLMDQ3WWhOVENneTFwSzdzNmN6V201aXpSaWt2NTROVEE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njc4NTE5CWZpbGU6S2VuZGF0YV8xLjAuMTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xMApJYTZ6L1p2MzdTa05nbVYvL211WlFucWxkZmZ1UVN3K1p0WVdGR3RjaEo5ZVYzenZEY1ZVZkRWREhWNkhmelNVdmt3K0REbVF1N0Rwek1JTkI1UnFEZz09Cg==",
+                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.10/Kendata_1.0.10_x64-setup.exe"
                                          }
                   },
-    "pub_date":  "2026-12-19T08:55:37Z",
-    "version":  "1.0.9",
-    "notes":  "Penjualan subsidi dengan NIK/KK kurang lengkap tidak lagi dibuang (jadi belum dirinci), dan impor ulang Excel kini bisa memasukkan baris yang sebelumnya hilang."
+    "pub_date":  "2026-12-19T11:08:39Z",
+    "version":  "1.0.10",
+    "notes":  "Laporan Excel dan PDF kini berwarna dan lebih rapi: pita judul, header tabel berwarna, baris selang-seling, dan baris total yang menonjol."
 }

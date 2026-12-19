@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.10",
+   "date": "2026-12-19T11:09:44Z",
+   "size": 137490784,
+   "notes": "Laporan Excel dan PDF kini berwarna dan lebih rapi: pita judul, header tabel berwarna, baris selang-seling, dan baris total yang menonjol.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.10/Kendata_1.0.10_x64-setup.exe",
+   "sha256": "36a646a41e33a3d9774b8d11598a2244e1c352896a6fcdc41fd57b29a06f90f2"
+  },
+  {
    "version": "1.0.9",
    "date": "2026-12-19T08:57:06Z",
    "size": 137486719,
