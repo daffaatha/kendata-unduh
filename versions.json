@@ -1,14 +1,6 @@
 {
  "versions": [
   {
-   "version": "1.0.7",
-   "date": "2026-12-18T14:49:33Z",
-   "size": 137491563,
-   "notes": "Surat Terima Barang (simpan, ubah, salin, cetak), pembeli subsidi cukup NIK atau KK, dan Data Warga urut abjad.",
-   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.7/Kendata_1.0.7_x64-setup.exe",
-   "sha256": "680e721f3d3da13e811f6c8d86f38e802f43f3b5f96a1ee5f4c214e6d8642219"
-  },
-  {
    "version": "1.0.6",
    "date": "2026-12-17T14:22:45Z",
    "size": 137465670,

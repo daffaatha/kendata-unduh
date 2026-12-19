@@ -1,11 +1,11 @@
 {
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVHJtUCtDdHZ5WVlXT0ppemlJRzBOdjZTd2pOWlgvTGFGWVJIZ3VUUk1ERHpmbit2aWVVSlVidUJJLzY2bUM0YWhHcFZoTUFBZEFOeVduMHFKd2RoSXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjA1MjMzCWZpbGU6S2VuZGF0YV8xLjAuN194NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjcKWGZERERRenNPWmQ2eE0wR0QyOTJrbW5odEFXSGtNUGlwMVVaSHhwdzR4UmxoQzFwTEY4a2RnZXpQMmt5YlZnZGtzZ2VtNVZOR3hxZzJTRkhibEIwQVE9PQo=",
-                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.7/Kendata_1.0.7_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTTElzQ1hCajdvVGdteEJ4eGxPRjZZM3dFOFBRSitvL0NuK0lzald1dFREcUhITTc2Z1Z5Z3d2YW5CdGpQTXJtcERCNEw5YmtyakVhMXVPTmRDR3c2anBvSEEvaThvV1E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTE3MzA0CWZpbGU6S2VuZGF0YV8xLjAuNl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjYKWDc0cGFFajFzYlB1a2YxYjYvZFhkKzlCeWdaclE1ZGV0OGNtY0MyQlozeWsyVzZvQ0t0eWdpRElOWHUyMVhheXl4RC9qbTNTOVduRUpOd3NsZ1JtQVE9PQo=",
+                                             "url":  "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.6/Kendata_1.0.6_x64-setup.exe"
                                          }
                   },
-    "pub_date":  "2026-12-18T14:47:14Z",
-    "version":  "1.0.7",
-    "notes":  "Surat Terima Barang (simpan, ubah, salin, cetak), pembeli subsidi cukup NIK atau KK, dan Data Warga urut abjad."
+    "pub_date":  "2026-12-17T14:21:44Z",
+    "version":  "1.0.6",
+    "notes":  "Impor Satu File (banyak sheet), tunjuk sendiri baris judul kolom Excel, dan tombol Bantuan di tiap halaman."
 }
