@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.8",
+   "date": "2026-12-19T03:06:59Z",
+   "size": 137484409,
+   "notes": "Surat Terima Barang, pembeli subsidi cukup NIK atau KK, Data Warga urut abjad, dan impor ulang Excel melewati baris yang sudah tercatat.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.8/Kendata_1.0.8_x64-setup.exe",
+   "sha256": "db28f87a3adec6f84b99dcaeabc820d8876b16c70514b53de823ccf671c887b5"
+  },
+  {
    "version": "1.0.6",
    "date": "2026-12-17T14:22:45Z",
    "size": 137465670,
