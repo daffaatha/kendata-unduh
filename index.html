@@ -49,7 +49,7 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
 <header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata</span><nav aria-label="Menu halaman"><a href="#beranda">Beranda</a><a href="#unduh">Unduh</a><a href="#harga">Harga</a></nav><button type="button" id="tema">Mode gelap</button></header>
 <section id='beranda' aria-label='Animasi cara memakai Kendata'>
 <style>
-#beranda .vp{position:relative;overflow:hidden;width:min(100% - 24px,720px);margin:14px auto;aspect-ratio:820/580;border-radius:16px;border:2px solid var(--line);background:radial-gradient(60% 70% at 10% 0%,rgba(157,184,232,.45),transparent 70%),radial-gradient(55% 65% at 100% 100%,rgba(154,211,184,.35),transparent 70%),radial-gradient(40% 50% at 90% 5%,rgba(189,178,232,.28),transparent 70%),#E6EBF2;pointer-events:none;user-select:none;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:#14213D}
+#beranda .vp{position:relative;overflow:hidden;height:510px;border-bottom:2px solid var(--line);background:radial-gradient(60% 70% at 10% 0%,rgba(157,184,232,.45),transparent 70%),radial-gradient(55% 65% at 100% 100%,rgba(154,211,184,.35),transparent 70%),radial-gradient(40% 50% at 90% 5%,rgba(189,178,232,.28),transparent 70%),#E6EBF2;pointer-events:none;user-select:none;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:#14213D}
 #beranda .world,#beranda .decor{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #beranda .sh,#beranda .gs{position:absolute;overflow:visible}
 #beranda .gc{position:absolute;width:260px;padding:20px;border-radius:16px;background:rgba(255,255,255,.55);border:2px solid rgba(192,203,218,.7);box-shadow:0 14px 30px rgba(20,33,61,.06)}
@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
 #beranda .bars.in i{transform:scaleY(1);transition:transform .8s cubic-bezier(.3,1.6,.5,1) calc(var(--k)*.1s + .2s)}
 #beranda .big{font-size:32px;font-weight:800;margin:6px 0}
 #beranda .nm{font-variant-numeric:tabular-nums}
-@media(max-width:700px){#beranda .vp{margin:10px auto}}
+@media(max-width:700px){#beranda .vp{height:min(510px,110vw)}}
 #beranda{position:relative}#beranda .cta{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;background:#2563EB;color:#fff;text-decoration:none;font:700 17px 'Segoe UI',system-ui,sans-serif;padding:13px 28px;border-radius:12px;box-shadow:0 12px 26px rgba(37,99,235,.4)}#beranda .cta:hover{background:#1E4FC4}html{scroll-behavior:smooth}</style>
 <div class='vp' id='vp'>
 <div class='tk' style='top:14%'><span>CATAT &bull; STOK &bull; LABA &bull; LAPORAN &bull; BACKUP &bull; CATAT &bull; STOK &bull; LABA &bull; LAPORAN &bull; BACKUP &bull; </span></div><div class='tk r' style='top:78%'><span>TUTUP KAS &bull; BARANG MASUK &bull; RETUR &bull; SUBSIDI &bull; TUTUP KAS &bull; BARANG MASUK &bull; RETUR &bull; SUBSIDI &bull; </span></div>
