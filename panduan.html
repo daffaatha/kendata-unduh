@@ -39,28 +39,31 @@ img.ss{width:100%;height:auto;border:2px solid var(--line);border-radius:10px;ma
 <style>
 .vp{position:relative;overflow:hidden;background:#0B1727;height:calc(100vh - 68px);min-height:520px;user-select:none;pointer-events:none}.vp::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:var(--pw,0%);background:#2563EB}
 .sc{position:absolute;inset:0;display:none;padding:4% 8%;color:#fff;font-size:clamp(14px,2.3vw,28px);flex-direction:column;justify-content:center;align-items:center}.sc>*{width:100%;max-width:34em}
-.sc.on{display:flex;animation:sin .6s cubic-bezier(.2,1.4,.35,1)}
-@keyframes sin{from{opacity:0;transform:translateX(14%) scale(.9) rotate(1.5deg)}to{opacity:1;transform:none}}
-.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;animation:drift 9s ease-in-out infinite alternate}.b1{width:38vw;height:38vw;left:-8vw;top:-10vw;background:#2563EB}.b2{width:30vw;height:30vw;right:-6vw;bottom:-8vw;background:#9AD3B8;animation-duration:7s}.b3{width:18vw;height:18vw;right:20vw;top:6vw;background:#EBC585;animation-duration:11s}
-@keyframes drift{to{transform:translate(6vw,4vw) scale(1.25)}}
-.wipe{position:absolute;top:0;bottom:0;width:60%;left:-70%;background:linear-gradient(100deg,transparent,#2563EB 40%,#F9CA7C 60%,transparent);z-index:4;transform:skewX(-14deg)}.wipe.go{animation:wp .75s cubic-bezier(.7,0,.3,1)}
-@keyframes wp{to{left:120%}}
+.sc.on,.sc.out{display:flex}.sc.on{animation:sin .7s cubic-bezier(.16,1,.3,1)}.sc.out{animation:sout .45s ease-in forwards;pointer-events:none}
+@keyframes sin{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sout{to{opacity:0;transform:translateY(-40px) scale(.97)}}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 12% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(50% 60% at 100% 100%,rgba(154,211,184,.22),transparent 60%);animation:bgm 14s ease-in-out infinite alternate}
+@keyframes bgm{to{transform:scale(1.15) translate(2%,2%)}}
+
 .vp.pz .sc *{animation-play-state:paused!important}
-.sc h3{margin:0 0 .5em;font-size:1.7em;color:#F9CA7C;animation:ttl .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes ttl{from{opacity:0;transform:translateX(-60px) scale(.7);letter-spacing:.3em}to{opacity:1;transform:none}}
+.sc h3{margin:0 0 .5em;font-size:1.7em;color:#F9CA7C;animation:ttl .8s cubic-bezier(.16,1,.3,1) both;position:relative;padding-bottom:.25em}
+.sc h3::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:#2563EB;border-radius:2px;animation:ul .9s cubic-bezier(.16,1,.3,1) .35s forwards}
+.mid h3::after{display:none}
+@keyframes ul{to{width:3.5em}}
+@keyframes ttl{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .sc .sub{opacity:.85;margin:0 0 .8em}
 .win{background:#fff;color:#14213D;border-radius:10px;border:2px solid #C0CBDA;border-top:4px solid #9DB8E8;padding:1em 1.2em}
 .win.g{border-top-color:#9AD3B8}.win.y{border-top-color:#EBC585}.win.p{border-top-color:#BDB2E8}
 .fld{display:flex;align-items:center;gap:.6em;margin:.35em 0;font-size:.95em}
 .fld b{flex:0 0 8em;font-weight:600;color:#4A5A73}
 .box{flex:1;border:2px solid #C0CBDA;border-radius:6px;padding:.25em .6em;min-height:1.7em;background:#F7F9FC;overflow:hidden;white-space:nowrap}
-.box span{display:inline-block;clip-path:inset(0 100% 0 0);animation:typ var(--t,1.2s) steps(var(--n,12)) forwards;animation-delay:var(--d,0s)}
+.box span{display:inline-block;clip-path:inset(0 100% 0 0);animation:typ var(--t,1.2s) var(--tf,steps(var(--n,12),end)) forwards;animation-delay:var(--d,0s)}
 @keyframes typ{to{clip-path:inset(0 0 0 0)}}
-.fi{opacity:0;transform:translateX(-90px) rotate(-2deg);animation:fi .75s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:var(--d,0s)}
-.sc>:nth-child(even).fi,.win .fld:nth-child(even).fi,.grid>.fi:nth-child(3n+2){transform:translateX(90px) rotate(2deg)}
-.grid>.fi:nth-child(3n){transform:translateY(40px) scale(.8)}
+.fi{opacity:0;transform:translateY(34px);animation:fi .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s)}
+.sc>:nth-child(even).fi,.win .fld:nth-child(even).fi,.grid>.fi:nth-child(3n+2){transform:translateX(60px)}
+.grid>.fi:nth-child(3n){transform:translateY(34px)}
 @keyframes fi{60%{opacity:1}to{opacity:1;transform:none}}
-.pop{opacity:0;transform:scale(.2) rotate(-12deg);animation:pop .7s cubic-bezier(.2,2,.4,1) forwards;animation-delay:var(--d,0s)}
+.pop{opacity:0;transform:scale(.85) translateY(16px);animation:pop .7s cubic-bezier(.16,1.2,.3,1) forwards;animation-delay:var(--d,0s)}
 @keyframes pop{to{opacity:1;transform:none}}
 .btnm{display:inline-block;background:#2563EB;color:#fff;font-weight:600;border-radius:8px;padding:.45em 1em;margin-top:.5em;animation:prs .35s ease forwards;animation-delay:var(--d,0s)}
 @keyframes prs{40%{transform:scale(.85);background:#1E4FC4;box-shadow:0 0 0 0 rgba(37,99,235,.7)}70%{transform:scale(1.12);box-shadow:0 0 0 22px rgba(37,99,235,0)}100%{transform:scale(1)}}
@@ -77,24 +80,22 @@ img.ss{width:100%;height:auto;border:2px solid var(--line);border-radius:10px;ma
 .chips{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.8em}
 .chips span{background:#1b2a42;border:2px solid #4a6aa8;border-radius:999px;padding:.2em .9em}
 .bars{display:flex;align-items:flex-end;gap:.5em;height:7em;margin-top:.5em}
-.bars i{flex:1;background:#9DB8E8;border-radius:5px 5px 0 0;transform-origin:bottom;transform:scaleY(0);animation:gr .9s cubic-bezier(.2,1.8,.4,1) forwards;animation-delay:var(--d,0s);height:var(--h)}
+.bars i{flex:1;background:#9DB8E8;border-radius:5px 5px 0 0;transform-origin:bottom;transform:scaleY(0);animation:gr .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s);height:var(--h)}
 .bars i:last-child{background:#9AD3B8}
 @keyframes gr{to{transform:scaleY(1)}}
 .mid{margin:auto;text-align:center;max-width:none!important}
-.mid img{width:22%;max-width:130px;border-radius:22px}.mid img.pop{animation:pop .9s cubic-bezier(.2,2,.4,1) forwards,spin 6s linear 1s infinite}
-@keyframes spin{0%,70%{transform:none}85%{transform:rotate(360deg) scale(1.15)}100%{transform:rotate(360deg)}}
-.num{display:inline-block;animation:beat 1.2s ease-in-out 2s infinite}@keyframes beat{50%{transform:scale(1.12);color:#2563EB}}
+.mid img{width:22%;max-width:130px;border-radius:22px}
 .mid h3{font-size:2.4em;margin:.2em 0}
 @media(max-width:700px){.vp{height:auto;min-height:calc(100vh - 68px)}.sc{position:relative;inset:auto;min-height:calc(100vh - 68px);font-size:14px;padding:18px;justify-content:flex-start}.bars{height:4.5em}.mid h3{font-size:2em}}
 @media(prefers-reduced-motion:reduce){.sc *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 <div class='vp' id='vp'>
-<i class='blob b1'></i><i class='blob b2'></i><i class='blob b3'></i><i class='wipe' id='wp'></i>
+<i class='bg'></i>
 <div class='sc'><div class='mid'><img class='pop' src='logo.png' alt=''><h3 class='fi' style='--d:.4s'>Kendata</h3><p class='fi sub' style='--d:.9s'>Catat penjualan, stok, dan laba toko &mdash; di komputer Anda.</p><div class='chips' style='justify-content:center'><span class='pop' style='--d:1.6s'>Tanpa internet</span><span class='pop' style='--d:2.1s'>Data tetap di komputer Anda</span><span class='pop' style='--d:2.6s'>Laporan otomatis</span></div></div></div>
 
 <div class='sc'><h3>Buat akun &amp; coba gratis</h3><div class='win fi'><div class='fld'><b>Nama toko</b><div class='box'><span style='--n:16;--d:.6s;--t:1.2s'>Toko Makmur Jaya</span></div></div><div class='fld'><b>Username</b><div class='box'><span style='--n:4;--d:2s;--t:.5s'>budi</span></div></div><div class='fld'><b>Sandi</b><div class='box'><span style='--n:9;--d:2.7s;--t:.8s'>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div></div><span class='btnm' style='--d:4s'>Buat Akun dan Mulai</span></div><div class='warn fi' style='--d:5.2s'>Klik <b>Coba gratis 7 hari</b>: semua fitur terbuka. Simpan <b>kode pemulihan</b> Anda.</div></div>
 
-<div class='sc'><h3>Tambah barang</h3><div class='win g fi'><div class='fld'><b>Nama barang</b><div class='box'><span style='--n:15;--d:.5s;--t:1.2s'>Gula Pasir 1 kg</span></div></div><div class='fld'><b>Stok awal</b><div class='box'><span style='--n:2;--d:1.9s;--t:.3s'>60</span></div></div><div class='fld'><b>Harga modal</b><div class='box'><span style='--n:6;--d:2.4s;--t:.6s'>14.000</span></div></div><div class='fld'><b>Harga jual</b><div class='box'><span style='--n:6;--d:3.2s;--t:.6s'>16.500</span></div></div><span class='btnm' style='--d:4.4s'>Simpan Barang</span></div><div class='row2'><div class='warn pop' style='--d:5.2s'>Laba per unit <b>Rp 2.500</b></div><div class='warn pop' style='--d:6s'>Harga modal = harga beli dari pemasok</div></div></div>
+<div class='sc'><h3>Tambah barang</h3><div class='win g fi'><div class='fld'><b>Nama barang</b><div class='box'><span style='--n:15;--d:.5s;--t:1.2s'>Gula Pasir 1 kg</span></div></div><div class='fld'><b>Stok awal</b><div class='box'><span style='--n:2;--d:1.9s;--t:.3s;--tf:linear'>60</span></div></div><div class='fld'><b>Harga modal</b><div class='box'><span style='--n:6;--d:2.4s;--t:.6s'>14.000</span></div></div><div class='fld'><b>Harga jual</b><div class='box'><span style='--n:6;--d:3.2s;--t:.6s'>16.500</span></div></div><span class='btnm' style='--d:4.4s'>Simpan Barang</span></div><div class='row2'><div class='warn pop' style='--d:5.2s'>Laba per unit <b>Rp 2.500</b></div><div class='warn pop' style='--d:6s'>Harga modal = harga beli dari pemasok</div></div></div>
 
 <div class='sc'><h3>Barang masuk dari pemasok</h3><div class='win y fi'><div class='fld'><b>No. faktur</b><div class='box'><span style='--n:8;--d:.5s;--t:.8s'>FKT-0001</span></div></div><div class='grid fi' style='--d:1.6s'><div class='h'>Barang</div><div class='h'>Jumlah</div><div class='h'>Harga beli</div><div>Gula Pasir 1 kg</div><div class='num'>24</div><div class='num'>Rp 14.500</div></div><span class='btnm' style='--d:3.2s'>Simpan Barang Masuk</span></div><div class='row2' style='margin-top:.8em'><div class='warn pop' style='--d:4s'>Stok: <span class='num' data-count data-from='60' data-to='84' data-s='4' data-dur='1.5'>60</span></div><div class='warn pop' style='--d:4.6s'>Modal rata-rata: Rp <span class='num' data-count data-from='14000' data-to='14143' data-s='4.6' data-dur='1.5'>14.000</span></div></div><p class='sub fi' style='--d:6.4s'>Salah input? Klik <b>Batalkan</b> di Riwayat; stok dikembalikan.</p></div>
 
@@ -110,7 +111,7 @@ img.ss{width:100%;height:auto;border:2px solid var(--line);border-radius:10px;ma
 (function(){
 var vp=document.getElementById('vp'),sc=[].slice.call(vp.querySelectorAll('.sc')),dur=[6,9,9,10,10,8,9,6],cur=0,t=0,last=performance.now(),total=dur.reduce(function(a,b){return a+b},0);
 function fmt(n){return Math.round(n).toLocaleString('id-ID')}
-function go(i){var w=document.getElementById('wp');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');cur=i;t=0;sc.forEach(function(x){x.classList.remove('on')});void vp.offsetWidth;sc[i].classList.add('on')}
+function go(i){var p=sc[cur];if(p&&p.classList.contains('on')&&i!==cur){p.classList.remove('on');p.classList.add('out');setTimeout(function(){p.classList.remove('out')},450)}cur=i;t=0;sc.forEach(function(x,k){if(k!==i&&!x.classList.contains('out'))x.classList.remove('on')});sc[i].classList.remove('out');void vp.offsetWidth;sc[i].classList.add('on')}
 function upd(){var d=0;for(var k=0;k<cur;k++)d+=dur[k];vp.style.setProperty('--pw',((d+t)/total*100)+'%');[].forEach.call(sc[cur].querySelectorAll('[data-count]'),function(e){var f=+e.dataset.from,to=+e.dataset.to,p=Math.max(0,Math.min(1,(t-(+e.dataset.s))/(+e.dataset.dur)));e.textContent=fmt(f+(to-f)*p)})}
 function tick(n){var dt=(n-last)/1000;last=n;if(dt>1)dt=0;t+=dt;if(t>=dur[cur])go((cur+1)%sc.length);upd();requestAnimationFrame(tick)}
 go(0);requestAnimationFrame(tick);
