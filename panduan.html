@@ -37,84 +37,171 @@ img.ss{width:100%;height:auto;border:2px solid var(--line);border-radius:10px;ma
 <header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata &middot; oleh Zelvara</span><nav aria-label="Menu halaman"><a href="index.html">Unduh</a></nav><button type="button" id="tema">Mode gelap</button></header>
 <section id='video' aria-label='Animasi cara memakai Kendata'>
 <style>
-.vp{position:relative;overflow:hidden;background:#0B1727;height:calc(100vh - 68px);min-height:520px;user-select:none;pointer-events:none}.vp::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:var(--pw,0%);background:#2563EB}
-.sc{position:absolute;inset:0;display:none;padding:4% 8%;color:#fff;font-size:clamp(14px,2.3vw,28px);flex-direction:column;justify-content:center;align-items:center}.sc>*{width:100%;max-width:34em}
-.sc.on,.sc.out{display:flex}.sc.on{animation:sin .7s cubic-bezier(.16,1,.3,1)}.sc.out{animation:sout .45s ease-in forwards;pointer-events:none}
-@keyframes sin{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes sout{to{opacity:0;transform:translateY(-40px) scale(.97)}}
-.bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 12% 0%,rgba(37,99,235,.35),transparent 60%),radial-gradient(50% 60% at 100% 100%,rgba(154,211,184,.22),transparent 60%);animation:bgm 14s ease-in-out infinite alternate}
-@keyframes bgm{to{transform:scale(1.15) translate(2%,2%)}}
-
-.vp.pz .sc *{animation-play-state:paused!important}
-.sc h3{margin:0 0 .5em;font-size:1.7em;color:#F9CA7C;animation:ttl .8s cubic-bezier(.16,1,.3,1) both;position:relative;padding-bottom:.25em}
-.sc h3::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:#2563EB;border-radius:2px;animation:ul .9s cubic-bezier(.16,1,.3,1) .35s forwards}
-.mid h3::after{display:none}
-@keyframes ul{to{width:3.5em}}
-@keyframes ttl{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.sc .sub{opacity:.85;margin:0 0 .8em}
-.win{background:#fff;color:#14213D;border-radius:10px;border:2px solid #C0CBDA;border-top:4px solid #9DB8E8;padding:1em 1.2em}
-.win.g{border-top-color:#9AD3B8}.win.y{border-top-color:#EBC585}.win.p{border-top-color:#BDB2E8}
-.fld{display:flex;align-items:center;gap:.6em;margin:.35em 0;font-size:.95em}
-.fld b{flex:0 0 8em;font-weight:600;color:#4A5A73}
-.box{flex:1;border:2px solid #C0CBDA;border-radius:6px;padding:.25em .6em;min-height:1.7em;background:#F7F9FC;overflow:hidden;white-space:nowrap}
-.box span{display:inline-block;clip-path:inset(0 100% 0 0);animation:typ var(--t,1.2s) var(--tf,steps(var(--n,12),end)) forwards;animation-delay:var(--d,0s)}
-@keyframes typ{to{clip-path:inset(0 0 0 0)}}
-.fi{opacity:0;transform:translateY(34px);animation:fi .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s)}
-.sc>:nth-child(even).fi,.win .fld:nth-child(even).fi,.grid>.fi:nth-child(3n+2){transform:translateX(60px)}
-.grid>.fi:nth-child(3n){transform:translateY(34px)}
-@keyframes fi{60%{opacity:1}to{opacity:1;transform:none}}
-.pop{opacity:0;transform:scale(.85) translateY(16px);animation:pop .7s cubic-bezier(.16,1.2,.3,1) forwards;animation-delay:var(--d,0s)}
-@keyframes pop{to{opacity:1;transform:none}}
-.btnm{display:inline-block;background:#2563EB;color:#fff;font-weight:600;border-radius:8px;padding:.45em 1em;margin-top:.5em;animation:prs .35s ease forwards;animation-delay:var(--d,0s)}
-@keyframes prs{40%{transform:scale(.85);background:#1E4FC4;box-shadow:0 0 0 0 rgba(37,99,235,.7)}70%{transform:scale(1.12);box-shadow:0 0 0 22px rgba(37,99,235,0)}100%{transform:scale(1)}}
-.badge{display:inline-block;border-radius:999px;padding:.05em .7em;font-size:.8em;font-weight:700;background:#DDF3E7;color:#1F7A4D}
-.warn{background:#FFF6E6;border:2px solid #EBCFA8;color:#14213D;border-radius:8px;padding:.5em .8em;margin-top:.7em;max-width:34em}
-.row2{display:flex;gap:1.2em;align-items:flex-start;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:1fr auto auto;gap:.2em 1.4em;font-size:.95em}
-.grid>*{padding:.25em 0;border-bottom:2px solid #D9E1EB}
-.grid .h{font-weight:700;background:#EAF0F7;padding:.3em .5em;border:0}
-.num{font-variant-numeric:tabular-nums;font-weight:700}
-.steps{display:flex;gap:.6em;margin-bottom:.8em;flex-wrap:wrap}
-.steps span{border:2px solid #4a6aa8;border-radius:999px;padding:.15em .9em;opacity:.35;animation:act .4s forwards;animation-delay:var(--d,0s)}
-@keyframes act{to{opacity:1;background:#2563EB;border-color:#2563EB}}
-.chips{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.8em}
-.chips span{background:#1b2a42;border:2px solid #4a6aa8;border-radius:999px;padding:.2em .9em}
-.bars{display:flex;align-items:flex-end;gap:.5em;height:7em;margin-top:.5em}
-.bars i{flex:1;background:#9DB8E8;border-radius:5px 5px 0 0;transform-origin:bottom;transform:scaleY(0);animation:gr .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s);height:var(--h)}
-.bars i:last-child{background:#9AD3B8}
-@keyframes gr{to{transform:scaleY(1)}}
-.mid{margin:auto;text-align:center;max-width:none!important}
-.mid img{width:22%;max-width:130px;border-radius:22px}
-.mid h3{font-size:2.4em;margin:.2em 0}
-@media(max-width:700px){.vp{height:auto;min-height:calc(100vh - 68px)}.sc{position:relative;inset:auto;min-height:calc(100vh - 68px);font-size:14px;padding:18px;justify-content:flex-start}.bars{height:4.5em}.mid h3{font-size:2em}}
-@media(prefers-reduced-motion:reduce){.sc *{animation-duration:.01s!important;animation-delay:0s!important}}
+#video .vp{position:relative;overflow:hidden;height:calc(100vh - 68px);min-height:520px;background:#EEF1FF;background-image:radial-gradient(#C7D0EE 2px,transparent 2px);background-size:34px 34px;pointer-events:none;user-select:none;font-family:"Segoe UI Black","Arial Black","Segoe UI",system-ui,sans-serif;color:#14213D}
+#video .world,#video .decor{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#video .sh{position:absolute;overflow:visible}
+#video .bgw{position:absolute;font-size:260px;font-weight:900;color:transparent;-webkit-text-stroke:4px #C7D0EE;white-space:nowrap;line-height:1}
+#video .pl{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r,0deg));opacity:0;scale:.3}
+#video .pl[data-d=l]{translate:-160px 0}#video .pl[data-d=r]{translate:160px 0}#video .pl[data-d=u]{translate:0 120px}#video .pl[data-d=d]{translate:0 -120px}
+#video .pl.in{opacity:1;scale:1;translate:0 0;transition:scale .75s cubic-bezier(.3,1.7,.5,1),translate .8s cubic-bezier(.2,1.3,.4,1),opacity .2s}
+#video .sb{opacity:0;translate:0 24px;scale:.9}#video .sb.in{opacity:1;translate:0 0;scale:1;transition:all .55s cubic-bezier(.3,1.6,.5,1)}
+#video .ttl{display:inline-block;font-size:80px;font-weight:900;line-height:1.05;padding:0 .18em;white-space:nowrap;background:linear-gradient(transparent 52%,var(--hl) 52%)}
+#video .lt{display:flex;align-items:center;justify-content:center;width:112px;height:140px;font-size:110px;font-weight:900;background:var(--bg);border:4px solid #14213D;border-radius:22px;box-shadow:8px 8px 0 #14213D}
+#video .lg{width:120px;height:120px;border-radius:28px;border:4px solid #14213D;box-shadow:6px 6px 0 #14213D;background:#0B1727;display:block}
+#video .st{display:inline-block;font-size:27px;font-weight:800;padding:10px 20px;border:3px solid #14213D;border-radius:16px;box-shadow:6px 6px 0 #14213D;background:var(--bg,#F9CA7C);white-space:nowrap}
+#video .cd{width:470px;background:#fff;border:4px solid #14213D;border-radius:22px;box-shadow:10px 10px 0 #14213D;padding:24px 26px;font-size:25px;font-weight:600}
+#video .f{display:flex;align-items:center;gap:14px;margin:10px 0}#video .f b{flex:0 0 150px;font-weight:700;color:#4A5A73;font-size:22px}
+#video .bx{flex:1;border:3px solid #14213D;border-radius:10px;padding:5px 12px;min-height:42px;background:#F7F9FF;white-space:nowrap;overflow:hidden;font-weight:700}
+#video .bt{display:inline-block;margin-top:14px;background:#2563EB;color:#fff;font-weight:800;border:3px solid #14213D;border-radius:14px;padding:10px 22px;box-shadow:5px 5px 0 #14213D;position:relative}
+#video .bt.tap{animation:tap .55s ease}
+@keyframes tap{40%{transform:translate(4px,4px) scale(.94);box-shadow:1px 1px 0 #14213D}}
+#video .rw{display:grid;grid-template-columns:1fr auto auto;gap:18px;padding:9px 0;border-bottom:3px dashed #C0CBDA;align-items:center}
+#video .rw em{font-style:normal;background:#9AD3B8;border:3px solid #14213D;border-radius:999px;padding:0 12px;font-size:19px;font-weight:800}
+#video .rw2{display:flex;justify-content:space-between;padding:9px 0;border-bottom:3px dashed #C0CBDA}
+#video .rw2.hot{background:#F9CA7C;border:3px solid #14213D;border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:900}
+#video .tot{margin-top:12px;font-size:32px;font-weight:900;text-align:right}
+#video .stp{display:flex;gap:8px;margin-bottom:10px}#video .stp i{font-style:normal;font-size:18px;font-weight:800;background:#BDB2E8;border:3px solid #14213D;border-radius:999px;padding:2px 14px}
+#video .stamp{display:inline-block;font-size:34px;font-weight:900;color:#1F7A4D;border:5px solid #1F7A4D;border-radius:14px;padding:6px 18px;background:rgba(255,255,255,.85);white-space:nowrap}
+#video .kp{display:flex;gap:26px}#video .kp small{display:block;font-size:18px;color:#4A5A73}#video .kp b{font-size:32px;font-weight:900}
+#video .bars{display:flex;align-items:flex-end;gap:12px;height:150px;margin-top:18px}
+#video .bars i{flex:1;height:var(--h);background:#9DB8E8;border:3px solid #14213D;border-radius:8px 8px 0 0;transform-origin:bottom;transform:scaleY(0)}
+#video .bars i:last-child{background:#9AD3B8}
+#video .bars.in i{transform:scaleY(1);transition:transform .8s cubic-bezier(.3,1.6,.5,1) calc(var(--k)*.1s + .2s)}
+#video .big{font-size:34px;font-weight:900;margin:6px 0}
+#video .nm{font-variant-numeric:tabular-nums}
+@media(max-width:700px){#video .vp{height:calc(100vh - 68px);min-height:480px}}
 </style>
 <div class='vp' id='vp'>
-<i class='bg'></i>
-<div class='sc'><div class='mid'><img class='pop' src='logo.png' alt=''><h3 class='fi' style='--d:.4s'>Kendata</h3><p class='fi sub' style='--d:.9s'>Catat penjualan, stok, dan laba toko &mdash; di komputer Anda.</p><div class='chips' style='justify-content:center'><span class='pop' style='--d:1.6s'>Tanpa internet</span><span class='pop' style='--d:2.1s'>Data tetap di komputer Anda</span><span class='pop' style='--d:2.6s'>Laporan otomatis</span></div></div></div>
-
-<div class='sc'><h3>Buat akun &amp; coba gratis</h3><div class='win fi'><div class='fld'><b>Nama toko</b><div class='box'><span style='--n:16;--d:.6s;--t:1.2s'>Toko Makmur Jaya</span></div></div><div class='fld'><b>Username</b><div class='box'><span style='--n:4;--d:2s;--t:.5s'>budi</span></div></div><div class='fld'><b>Sandi</b><div class='box'><span style='--n:9;--d:2.7s;--t:.8s'>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div></div><span class='btnm' style='--d:4s'>Buat Akun dan Mulai</span></div><div class='warn fi' style='--d:5.2s'>Klik <b>Coba gratis 7 hari</b>: semua fitur terbuka. Simpan <b>kode pemulihan</b> Anda.</div></div>
-
-<div class='sc'><h3>Tambah barang</h3><div class='win g fi'><div class='fld'><b>Nama barang</b><div class='box'><span style='--n:15;--d:.5s;--t:1.2s'>Gula Pasir 1 kg</span></div></div><div class='fld'><b>Stok awal</b><div class='box'><span style='--n:2;--d:1.9s;--t:.3s;--tf:linear'>60</span></div></div><div class='fld'><b>Harga modal</b><div class='box'><span style='--n:6;--d:2.4s;--t:.6s'>14.000</span></div></div><div class='fld'><b>Harga jual</b><div class='box'><span style='--n:6;--d:3.2s;--t:.6s'>16.500</span></div></div><span class='btnm' style='--d:4.4s'>Simpan Barang</span></div><div class='row2'><div class='warn pop' style='--d:5.2s'>Laba per unit <b>Rp 2.500</b></div><div class='warn pop' style='--d:6s'>Harga modal = harga beli dari pemasok</div></div></div>
-
-<div class='sc'><h3>Barang masuk dari pemasok</h3><div class='win y fi'><div class='fld'><b>No. faktur</b><div class='box'><span style='--n:8;--d:.5s;--t:.8s'>FKT-0001</span></div></div><div class='grid fi' style='--d:1.6s'><div class='h'>Barang</div><div class='h'>Jumlah</div><div class='h'>Harga beli</div><div>Gula Pasir 1 kg</div><div class='num'>24</div><div class='num'>Rp 14.500</div></div><span class='btnm' style='--d:3.2s'>Simpan Barang Masuk</span></div><div class='row2' style='margin-top:.8em'><div class='warn pop' style='--d:4s'>Stok: <span class='num' data-count data-from='60' data-to='84' data-s='4' data-dur='1.5'>60</span></div><div class='warn pop' style='--d:4.6s'>Modal rata-rata: Rp <span class='num' data-count data-from='14000' data-to='14143' data-s='4.6' data-dur='1.5'>14.000</span></div></div><p class='sub fi' style='--d:6.4s'>Salah input? Klik <b>Batalkan</b> di Riwayat; stok dikembalikan.</p></div>
-
-<div class='sc'><h3>Catat penjualan harian</h3><div class='steps'><span style='--d:.3s'>Input</span><span style='--d:3s'>Cek Hasil</span><span style='--d:6.2s'>Proses &amp; Potong Stok</span></div><div class='win p'><div class='grid'><div class='h'>Barang</div><div class='h'>Jumlah</div><div class='h'>Status</div><div class='fi' style='--d:.8s'>Mie Instan Goreng</div><div class='num fi' style='--d:.8s'>15</div><div class='fi' style='--d:3.3s'><span class='badge'>Cocok</span></div><div class='fi' style='--d:1.4s'>Minyak Goreng 1 L</div><div class='num fi' style='--d:1.4s'>6</div><div class='fi' style='--d:3.5s'><span class='badge'>Cocok</span></div><div class='fi' style='--d:2s'>Kopi Sachet</div><div class='num fi' style='--d:2s'>30</div><div class='fi' style='--d:3.7s'><span class='badge'>Cocok</span></div></div><p class='fi' style='--d:4.4s;margin:.6em 0 0'>Estimasi omzet: <span class='num'>Rp <span data-count data-from='0' data-to='205500' data-s='4.4' data-dur='1.6'>0</span></span></p></div><div class='warn fi' style='--d:7s'>Stok berkurang otomatis. Salah? <b>Batalkan Import</b> di Riwayat. Bisa juga dari <b>Excel</b> atau <b>scan barcode</b>.</div></div>
-
-<div class='sc'><h3>Pengeluaran &amp; tutup kas</h3><div class='win y'><div class='grid' style='grid-template-columns:1fr auto'><div class='fi' style='--d:.4s'>Kas awal</div><div class='num fi' style='--d:.4s'>Rp 100.000</div><div class='fi' style='--d:1.3s'>+ Penjualan tunai</div><div class='num fi' style='--d:1.3s'>Rp 205.500</div><div class='fi' style='--d:2.2s'>&minus; Pengeluaran dari laci (listrik)</div><div class='num fi' style='--d:2.2s'>Rp 50.000</div><div class='fi' style='--d:3.3s'><b>Kas seharusnya</b></div><div class='num fi' style='--d:3.3s'>Rp 255.500</div></div></div><div class='row2' style='margin-top:.8em'><div class='warn pop' style='--d:4.6s'>Uang hasil hitung: <b>Rp 255.500</b></div><div class='warn pop' style='--d:5.6s'>Selisih: <b style='color:#1F7A4D'>Rp 0 (pas)</b></div></div></div>
-
-<div class='sc'><h3>Dashboard &amp; laporan</h3><div class='row2'><div class='win g' style='min-width:15em'><p style='margin:0;font-size:.9em'>Omzet</p><b class='num' style='font-size:1.4em'>Rp 205.500</b><p style='margin:.4em 0 0;font-size:.9em'>Laba kotor</p><b class='num' style='font-size:1.4em'>Rp 37.500</b><div class='bars'><i style='--h:35%;--d:.3s'></i><i style='--h:55%;--d:.5s'></i><i style='--h:45%;--d:.7s'></i><i style='--h:70%;--d:.9s'></i><i style='--h:60%;--d:1.1s'></i><i style='--h:85%;--d:1.3s'></i><i style='--h:100%;--d:1.5s'></i></div></div><div><p class='sub fi' style='--d:2.2s'>Laporan harian, mingguan, bulanan, tahunan, dan EBITDA:</p><div class='chips' style='flex-direction:column;align-items:flex-start'><span class='pop' style='--d:2.8s'>Unduh Excel</span><span class='pop' style='--d:3.6s'>Cetak Laporan PDF</span><span class='pop' style='--d:4.4s'>Kirim ke WA</span></div></div></div></div>
-
-<div class='sc'><div class='mid'><h3 class='fi'>Jangan lupa backup</h3><p class='fi sub' style='--d:.8s'>Pengaturan &rarr; <b>Backup Sekarang</b>, simpan salinan di flashdisk.</p><p class='fi sub' style='--d:1.8s'>Bantuan ada di tombol <b>Bantuan</b> dalam aplikasi atau lewat WhatsApp.</p><span class='btnm pop' style='--d:2.8s'>Unduh Kendata di kendata.zelvara.my.id</span></div></div>
+<div class='decor' id='decor'>
+<svg class='sh' viewBox='0 0 100 100' style='left:952px;top:-483px;width:66px;transform:rotate(-31deg)'><rect x='12' y='12' width='76' height='76' rx='16' fill='#9DB8E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-929px;top:397px;width:87px;transform:rotate(-36deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#F9CA7C' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-996px;top:676px;width:90px;transform:rotate(-29deg)'><circle cx='50' cy='50' r='44' fill='#9DB8E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1777px;top:-858px;width:140px;transform:rotate(40deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#F9CA7C' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1194px;top:1263px;width:88px;transform:rotate(-35deg)'><circle cx='50' cy='50' r='44' fill='#9DB8E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-610px;top:86px;width:129px;transform:rotate(-25deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#9DB8E8' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:827px;top:1194px;width:134px;transform:rotate(33deg)'><circle cx='50' cy='50' r='44' fill='#9AD3B8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-161px;top:425px;width:151px;transform:rotate(-32deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#F9CA7C' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1212px;top:1435px;width:147px;transform:rotate(28deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#9AD3B8' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1802px;top:186px;width:118px;transform:rotate(6deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#9DB8E8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:755px;top:-83px;width:159px;transform:rotate(-9deg)'><rect x='12' y='12' width='76' height='76' rx='16' fill='#9AD3B8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1030px;top:1252px;width:123px;transform:rotate(3deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#BDB2E8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1976px;top:79px;width:125px;transform:rotate(13deg)'><circle cx='50' cy='50' r='44' fill='#F9CA7C' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-349px;top:301px;width:113px;transform:rotate(-35deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#9AD3B8' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1065px;top:1185px;width:148px;transform:rotate(4deg)'><path d='M38 8h24v30h30v24H62v30H38V62H8V38h30z' fill='#BDB2E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:2368px;top:1275px;width:167px;transform:rotate(-29deg)'><circle cx='50' cy='50' r='44' fill='#9DB8E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:511px;top:841px;width:153px;transform:rotate(-1deg)'><circle cx='50' cy='50' r='44' fill='#F9CA7C' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1950px;top:65px;width:104px;transform:rotate(-38deg)'><rect x='12' y='12' width='76' height='76' rx='16' fill='#9DB8E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:2082px;top:355px;width:74px;transform:rotate(23deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#9AD3B8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1218px;top:-207px;width:154px;transform:rotate(-9deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#BDB2E8' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1559px;top:501px;width:81px;transform:rotate(17deg)'><circle cx='50' cy='50' r='44' fill='#9DB8E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1590px;top:1150px;width:164px;transform:rotate(15deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#BDB2E8' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:580px;top:601px;width:108px;transform:rotate(-11deg)'><rect x='12' y='12' width='76' height='76' rx='16' fill='#BDB2E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-464px;top:-761px;width:89px;transform:rotate(-11deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#9AD3B8' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1602px;top:886px;width:96px;transform:rotate(-40deg)'><path d='M38 8h24v30h30v24H62v30H38V62H8V38h30z' fill='#9AD3B8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-507px;top:616px;width:132px;transform:rotate(0deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#BDB2E8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-672px;top:1011px;width:159px;transform:rotate(31deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#F9CA7C' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1514px;top:530px;width:73px;transform:rotate(21deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#9DB8E8' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1580px;top:-846px;width:86px;transform:rotate(16deg)'><circle cx='50' cy='50' r='44' fill='#9AD3B8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-371px;top:-650px;width:66px;transform:rotate(-27deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#BDB2E8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1699px;top:1221px;width:72px;transform:rotate(6deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#9AD3B8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1492px;top:-812px;width:108px;transform:rotate(-21deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#9AD3B8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:366px;top:322px;width:75px;transform:rotate(-26deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#BDB2E8' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:2298px;top:808px;width:99px;transform:rotate(-30deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#9DB8E8' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-520px;top:-682px;width:93px;transform:rotate(21deg)'><rect x='12' y='12' width='76' height='76' rx='16' fill='#BDB2E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-378px;top:1014px;width:127px;transform:rotate(6deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#F9CA7C' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-500px;top:1124px;width:98px;transform:rotate(-29deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#F9CA7C' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:439px;top:1023px;width:105px;transform:rotate(-12deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#BDB2E8' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:2418px;top:250px;width:163px;transform:rotate(-16deg)'><path d='M5 60l15-30 15 30 15-30 15 30 15-30 15 30' fill='none' stroke='#9AD3B8' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:261px;top:541px;width:126px;transform:rotate(23deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#9AD3B8' stroke-width='14'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1212px;top:-982px;width:120px;transform:rotate(-7deg)'><path d='M38 8h24v30h30v24H62v30H38V62H8V38h30z' fill='#F9CA7C' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-114px;top:1378px;width:163px;transform:rotate(4deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#BDB2E8' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1287px;top:-771px;width:89px;transform:rotate(20deg)'><circle cx='50' cy='50' r='44' fill='#9AD3B8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-89px;top:283px;width:139px;transform:rotate(38deg)'><path d='M50 5l12 30 33 3-25 22 8 32-28-17-28 17 8-32L5 38l33-3z' fill='#9AD3B8' stroke='#14213D' stroke-width='4' stroke-linejoin='round'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:-1685px;top:863px;width:70px;transform:rotate(-25deg)'><rect x='12' y='12' width='76' height='76' rx='16' fill='#BDB2E8' stroke='#14213D' stroke-width='4'/></svg>
+<svg class='sh' viewBox='0 0 100 100' style='left:1482px;top:-284px;width:115px;transform:rotate(2deg)'><circle cx='50' cy='50' r='38' fill='none' stroke='#9DB8E8' stroke-width='14'/></svg>
+<span class='bgw' style='left:-700px;top:-300px;transform:rotate(-8deg)'>CATAT</span>
+<span class='bgw' style='left:900px;top:600px;transform:rotate(6deg)'>STOK</span>
+<span class='bgw' style='left:-300px;top:900px;transform:rotate(-5deg)'>LABA</span>
+<span class='bgw' style='left:1500px;top:-200px;transform:rotate(7deg)'>TOKO</span>
+</div>
+<div class='world' id='world'>
+<div class='pl ' data-c='0' data-r='0.15' data-d='u' style='--x:-354px;--y:-46px;--r:-6deg'><span class='lt' style='--bg:#F9CA7C;color:#14213D'>K</span></div>
+<div class='pl ' data-c='0' data-r='0.28' data-d='u' style='--x:-236px;--y:0px;--r:4deg'><span class='lt' style='--bg:#2563EB;color:#fff'>E</span></div>
+<div class='pl ' data-c='0' data-r='0.41000000000000003' data-d='u' style='--x:-118px;--y:-34px;--r:-3deg'><span class='lt' style='--bg:#9AD3B8;color:#14213D'>N</span></div>
+<div class='pl ' data-c='0' data-r='0.54' data-d='u' style='--x:0px;--y:8px;--r:6deg'><span class='lt' style='--bg:#BDB2E8;color:#14213D'>D</span></div>
+<div class='pl ' data-c='0' data-r='0.67' data-d='u' style='--x:118px;--y:-42px;--r:-5deg'><span class='lt' style='--bg:#F9CA7C;color:#14213D'>A</span></div>
+<div class='pl ' data-c='0' data-r='0.8' data-d='u' style='--x:236px;--y:-4px;--r:3deg'><span class='lt' style='--bg:#2563EB;color:#fff'>T</span></div>
+<div class='pl ' data-c='0' data-r='0.93' data-d='u' style='--x:354px;--y:-30px;--r:-4deg'><span class='lt' style='--bg:#9AD3B8;color:#14213D'>A</span></div>
+<div class='pl ' data-c='0' data-r='1.6' data-d='r' style='--x:0px;--y:150px;--r:-2deg'><span class='st' style='--bg:#F9CA7C;color:#14213D'>catat penjualan &bull; stok &bull; laba</span></div>
+<div class='pl ' data-c='0' data-r='2.0' data-d='l' style='--x:-330px;--y:-200px;--r:-8deg'><span class='st' style='--bg:#9AD3B8;color:#14213D'>tanpa internet</span></div>
+<div class='pl ' data-c='0' data-r='2.3' data-d='r' style='--x:340px;--y:-205px;--r:6deg'><span class='st' style='--bg:#BDB2E8;color:#14213D'>data tetap di komputermu</span></div>
+<div class='pl ' data-c='0' data-r='1.0' data-d='d' style='--x:-470px;--y:110px;--r:-10deg'><img class='lg' src='logo.png' alt=''></div>
+<div class='pl ' data-c='1' data-r='0.1' data-d='l' style='--x:1070px;--y:-515px;--r:-3deg'><span class='ttl' style='--hl:#F9CA7C'>Mulai</span></div>
+<div class='pl cdw' data-c='1' data-r='1.3' data-d='r' style='--x:1360px;--y:-260px;--r:1.5deg'><div class='cd'><div class='f'><b>Nama toko</b><div class='bx'><span class='tx' data-c='1' data-r='2.0' data-type="Toko Makmur Jaya" data-sp='16'></span></div></div><div class='f'><b>Username</b><div class='bx'><span class='tx' data-c='1' data-r='3.5' data-type="budi" data-sp='8'></span></div></div><div class='f'><b>Sandi</b><div class='bx'><span class='tx' data-c='1' data-r='4.1' data-type="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" data-sp='14'></span></div></div><span class='bt sb' data-c='1' data-r='4.9' data-tap='5.4'>Buat Akun dan Mulai</span></div></div>
+<div class='pl ' data-c='1' data-r='5.6' data-d='r' style='--x:1600px;--y:-475px;--r:7deg'><span class='st' style='--bg:#F9CA7C;color:#14213D'>Coba gratis 7 hari</span></div>
+<div class='pl ' data-c='1' data-r='6.2' data-d='l' style='--x:1050px;--y:-50px;--r:-5deg'><span class='st' style='--bg:#9AD3B8;color:#14213D'>semua fitur terbuka</span></div>
+<div class='pl ' data-c='2' data-r='0.1' data-d='l' style='--x:2290px;--y:35px;--r:-2deg'><span class='ttl' style='--hl:#9AD3B8'>Tambah Barang</span></div>
+<div class='pl cdw' data-c='2' data-r='1.3' data-d='l' style='--x:2560px;--y:300px;--r:-1.5deg'><div class='cd'><div class='f'><b>Nama barang</b><div class='bx'><span class='tx' data-c='2' data-r='1.9' data-type="Gula Pasir 1 kg" data-sp='16'></span></div></div><div class='f'><b>Stok awal</b><div class='bx'><span class='tx' data-c='2' data-r='3.3' data-type="60" data-sp='6'></span></div></div><div class='f'><b>Harga modal</b><div class='bx'><span class='tx' data-c='2' data-r='3.9' data-type="14.000" data-sp='9'></span></div></div><div class='f'><b>Harga jual</b><div class='bx'><span class='tx' data-c='2' data-r='4.6' data-type="16.500" data-sp='9'></span></div></div><span class='bt sb' data-c='2' data-r='5.3' data-tap='5.7'>Simpan Barang</span></div></div>
+<div class='pl ' data-c='2' data-r='6.0' data-d='r' style='--x:2810px;--y:100px;--r:6deg'><span class='st' style='--bg:#F9CA7C;color:#14213D'>laba Rp 2.500 / unit</span></div>
+<div class='pl ' data-c='2' data-r='6.6' data-d='u' style='--x:2240px;--y:510px;--r:-6deg'><span class='st' style='--bg:#BDB2E8;color:#14213D'>modal = harga beli</span></div>
+<div class='pl ' data-c='3' data-r='0.1' data-d='l' style='--x:1270px;--y:785px;--r:-3deg'><span class='ttl' style='--hl:#BDB2E8'>Barang Masuk</span></div>
+<div class='pl cdw' data-c='3' data-r='1.3' data-d='r' style='--x:1560px;--y:1050px;--r:1.5deg'><div class='cd'><div class='f'><b>No. faktur</b><div class='bx'><span class='tx' data-c='3' data-r='1.9' data-type="FKT-0001" data-sp='10'></span></div></div><div class='rw sb' data-c='3' data-r='3.0'><span>Gula Pasir 1 kg</span><b>24</b><b>Rp 14.500</b></div><span class='bt sb' data-c='3' data-r='3.7' data-tap='4.1'>Simpan Barang Masuk</span></div></div>
+<div class='pl ' data-c='3' data-r='4.4' data-d='l' style='--x:1230px;--y:1230px;--r:-6deg'><span class='st' style='--bg:#9AD3B8;color:#14213D'>stok <span class='nm' data-c='3' data-r='4.5' data-count data-from='60' data-to='84' data-dur='1.4'>60</span></span></div>
+<div class='pl ' data-c='3' data-r='5.0' data-d='r' style='--x:1810px;--y:870px;--r:5deg'><span class='st' style='--bg:#F9CA7C;color:#14213D'>modal rata-rata Rp <span class='nm' data-c='3' data-r='5.1' data-count data-from='14000' data-to='14143' data-dur='1.4'>14000</span></span></div>
+<div class='pl ' data-c='3' data-r='6.0' data-d='u' style='--x:1500px;--y:1300px;--r:-2deg'><span class='st' style='--bg:#fff;color:#14213D'>salah? tinggal batalkan</span></div>
+<div class='pl ' data-c='4' data-r='0.1' data-d='l' style='--x:10px;--y:1085px;--r:-3deg'><span class='ttl' style='--hl:#F9CA7C'>Jualan Hari Ini</span></div>
+<div class='pl cdw' data-c='4' data-r='1.3' data-d='u' style='--x:260px;--y:1350px;--r:-1deg'><div class='cd'><div class='stp'><i>Input</i><i>Cek Hasil</i><i>Proses</i></div><div class='rw sb' data-c='4' data-r='1.9'><span>Mie Instan Goreng</span><b>15</b><em>Cocok</em></div><div class='rw sb' data-c='4' data-r='2.5'><span>Minyak Goreng 1 L</span><b>6</b><em>Cocok</em></div><div class='rw sb' data-c='4' data-r='3.1'><span>Kopi Sachet</span><b>30</b><em>Cocok</em></div><div class='tot sb' data-c='4' data-r='3.7'>Omzet Rp <span class='nm' data-c='4' data-r='3.8' data-count data-from='0' data-to='205500' data-dur='1.6'>0</span></div></div></div>
+<div class='pl ' data-c='4' data-r='5.0' data-d='r' style='--x:520px;--y:1140px;--r:6deg'><span class='st' style='--bg:#9AD3B8;color:#14213D'>stok kepotong otomatis</span></div>
+<div class='pl ' data-c='4' data-r='5.6' data-d='l' style='--x:-80px;--y:1555px;--r:-5deg'><span class='st' style='--bg:#BDB2E8;color:#14213D'>bisa dari Excel &amp; scan barcode</span></div>
+<div class='pl ' data-c='5' data-r='0.1' data-d='l' style='--x:-1330px;--y:685px;--r:-3deg'><span class='ttl' style='--hl:#9AD3B8'>Tutup Kas</span></div>
+<div class='pl cdw' data-c='5' data-r='1.3' data-d='r' style='--x:-1040px;--y:950px;--r:1deg'><div class='cd'><div class='rw2 sb' data-c='5' data-r='1.9'><span>Kas awal</span><b>Rp 100.000</b></div><div class='rw2 sb' data-c='5' data-r='2.6'><span>+ Penjualan tunai</span><b>Rp 205.500</b></div><div class='rw2 sb' data-c='5' data-r='3.3'><span>&minus; Pengeluaran laci</span><b>Rp 50.000</b></div><div class='rw2 hot sb' data-c='5' data-r='4.1'><span>Kas seharusnya</span><b>Rp 255.500</b></div></div></div>
+<div class='pl ' data-c='5' data-r='5.0' data-d='r' style='--x:-800px;--y:780px;--r:-9deg'><span class='stamp'>PAS! selisih Rp 0</span></div>
+<div class='pl ' data-c='5' data-r='5.8' data-d='l' style='--x:-1370px;--y:1150px;--r:-4deg'><span class='st' style='--bg:#F9CA7C;color:#14213D'>uang laci dihitung &amp; dicocokkan</span></div>
+<div class='pl ' data-c='6' data-r='0.1' data-d='l' style='--x:-1530px;--y:-415px;--r:-3deg'><span class='ttl' style='--hl:#BDB2E8'>Laporan</span></div>
+<div class='pl cdw' data-c='6' data-r='1.3' data-d='l' style='--x:-1240px;--y:-150px;--r:1.5deg'><div class='cd'><div class='kp'><div><small>Omzet</small><b>Rp 205.500</b></div><div><small>Laba kotor</small><b>Rp 37.500</b></div></div><div class='bars sb' data-c='6' data-r='2.0'><i style='--h:35%;--k:0'></i><i style='--h:55%;--k:1'></i><i style='--h:45%;--k:2'></i><i style='--h:72%;--k:3'></i><i style='--h:60%;--k:4'></i><i style='--h:86%;--k:5'></i><i style='--h:100%;--k:6'></i></div></div></div>
+<div class='pl ' data-c='6' data-r='4.0' data-d='r' style='--x:-970px;--y:-340px;--r:7deg'><span class='st' style='--bg:#9AD3B8;color:#14213D'>Unduh Excel</span></div>
+<div class='pl ' data-c='6' data-r='4.6' data-d='r' style='--x:-950px;--y:-40px;--r:-6deg'><span class='st' style='--bg:#F9CA7C;color:#14213D'>Cetak PDF</span></div>
+<div class='pl ' data-c='6' data-r='5.2' data-d='l' style='--x:-1560px;--y:60px;--r:5deg'><span class='st' style='--bg:#BDB2E8;color:#14213D'>Kirim ke WA</span></div>
+<div class='pl ' data-c='7' data-r='0.1' data-d='l' style='--x:-500px;--y:-1050px;--r:-3deg'><span class='ttl' style='--hl:#F9CA7C'>Backup Rutin</span></div>
+<div class='pl cdw' data-c='7' data-r='1.3' data-d='u' style='--x:-240px;--y:-800px;--r:-1deg'><div class='cd'><div class='big sb' data-c='7' data-r='1.8'>Pengaturan</div><div class='big sb' data-c='7' data-r='2.6'>&rarr; Backup Sekarang</div><span class='bt sb' data-c='7' data-r='3.4' data-tap='3.9'>Simpan di flashdisk</span></div></div>
+<div class='pl ' data-c='7' data-r='4.6' data-d='r' style='--x:10px;--y:-1000px;--r:6deg'><span class='st' style='--bg:#9AD3B8;color:#14213D'>butuh bantuan? tombol Bantuan</span></div>
+<div class='pl ' data-c='7' data-r='5.3' data-d='l' style='--x:-550px;--y:-600px;--r:-5deg'><span class='st' style='--bg:#BDB2E8;color:#14213D'>kendata.zelvara.my.id</span></div>
+</div>
 </div>
 <script>
 (function(){
-var vp=document.getElementById('vp'),sc=[].slice.call(vp.querySelectorAll('.sc')),dur=[6,9,9,10,10,8,9,6],cur=0,t=0,last=performance.now(),total=dur.reduce(function(a,b){return a+b},0);
+var vp=document.getElementById('vp'),world=document.getElementById('world'),decor=document.getElementById('decor');
+var CL={"0": [0, 0], "1": [1300, -300], "2": [2500, 250], "3": [1500, 1000], "4": [200, 1300], "5": [-1100, 900], "6": [-1300, -200], "7": [-300, -850]},TS=[0];for(var i=1;i<8;i++)TS.push(5.5+(i-1)*7.8);var L=5.5+7*7.8;
+var KF=[];
+function kf(t,x,y,z,r,dip){KF.push({t:t,x:x,y:y,z:z,r:r,dip:dip||0})}
+kf(0,0,0,2.6,-4);kf(1.8,0,0,.88,0);kf(3.8,0,40,.96,1.5);
+for(var i=1;i<8;i++){var c=CL[i],T=TS[i];
+ kf(T,c[0]-230,c[1]-200,1.2,-3);
+ kf(T+1.5,c[0]+60,c[1]+40,1.0,1.5);
+ kf(T+3.4,c[0]+60,c[1]+(i==4||i==5?90:60),1.5,-1);
+ kf(T+5.4,c[0],c[1],.85,1.2);
+}
+kf(L-2.4,CL[7][0],CL[7][1],.85,1.2);
+KF=KF.filter(function(k,i){return !(i>0&&k.t===KF[i-1].t)});
+KF.push({t:L,x:0,y:0,z:2.6,r:-4,dip:0});
+for(var j=0;j<KF.length-1;j++){var a=KF[j],b=KF[j+1];b.dip=(b.t-a.t>=2.3&&b.z>=1.1)?.5:0}
+function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+function cam(t){var j=0;while(j<KF.length-2&&t>KF[j+1].t)j++;var a=KF[j],b=KF[j+1],p=Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))),e=ease(p);
+ var z=Math.exp(Math.log(a.z)+(Math.log(b.z)-Math.log(a.z))*e)*(1-b.dip*Math.sin(Math.PI*e));
+ return{x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:z,r:a.r+(b.r-a.r)*e}}
+var els=[].slice.call(vp.querySelectorAll('[data-c]')).map(function(e){var c=+e.dataset.c;return{e:e,at:TS[c]+ +e.dataset.r,type:e.dataset.type,sp:+e.dataset.sp||16,tap:e.dataset.tap?TS[c]+ +e.dataset.tap:null,cnt:e.hasAttribute('data-count'),f:+e.dataset.from,to:+e.dataset.to,d:+e.dataset.dur}});
 function fmt(n){return Math.round(n).toLocaleString('id-ID')}
-function go(i){var p=sc[cur];if(p&&p.classList.contains('on')&&i!==cur){p.classList.remove('on');p.classList.add('out');setTimeout(function(){p.classList.remove('out')},450)}cur=i;t=0;sc.forEach(function(x,k){if(k!==i&&!x.classList.contains('out'))x.classList.remove('on')});sc[i].classList.remove('out');void vp.offsetWidth;sc[i].classList.add('on')}
-function upd(){var d=0;for(var k=0;k<cur;k++)d+=dur[k];vp.style.setProperty('--pw',((d+t)/total*100)+'%');[].forEach.call(sc[cur].querySelectorAll('[data-count]'),function(e){var f=+e.dataset.from,to=+e.dataset.to,p=Math.max(0,Math.min(1,(t-(+e.dataset.s))/(+e.dataset.dur)));e.textContent=fmt(f+(to-f)*p)})}
-function tick(n){var dt=(n-last)/1000;last=n;if(dt>1)dt=0;t+=dt;if(t>=dur[cur])go((cur+1)%sc.length);upd();requestAnimationFrame(tick)}
-go(0);requestAnimationFrame(tick);
+function frame(t){var W=vp.clientWidth,H=vp.clientHeight,base=Math.min(W/820,H/580),k=cam(t);
+ world.style.transform='translate('+W/2+'px,'+H/2+'px) scale('+base*k.z+') rotate('+k.r+'deg) translate('+(-k.x)+'px,'+(-k.y)+'px)';
+ decor.style.transform='translate('+W/2+'px,'+H/2+'px) scale('+base*Math.pow(k.z,.6)+') rotate('+k.r*.5+'deg) translate('+(-k.x*.55)+'px,'+(-k.y*.55)+'px)';
+ els.forEach(function(o){var on=t>=o.at;if(on!==o.e.classList.contains('in'))o.e.classList.toggle('in',on);
+  if(o.type!==undefined){var n=on?Math.floor((t-o.at)*o.sp):0;var s=o.type.slice(0,n);if(o.e.textContent!==s)o.e.innerHTML=s}
+  if(o.cnt){var p=on?Math.min(1,(t-o.at)/o.d):0;o.e.textContent=fmt(o.f+(o.to-o.f)*p)}
+  if(o.tap!==null){var tp=t>=o.tap&&t<o.tap+.6;if(tp!==o.e.classList.contains('tap'))o.e.classList.toggle('tap',tp)}})}
+var t=0,last=performance.now();
+function tick(n){var dt=(n-last)/1000;last=n;if(dt>.5)dt=0;t+=dt;if(t>=L)t-=L;frame(t);requestAnimationFrame(tick)}
+var m=/[?&]t=([\d.]+)/.exec(location.search);if(m){frame(+m[1]);return}
+frame(0);requestAnimationFrame(tick);
 })();
 </script>
 </section>
