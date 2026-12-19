@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Memakai Kendata</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script>var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;</script>
+<meta name="description" content="Panduan memakai Kendata: fitur-fitur aplikasi dan cara pakainya, langkah demi langkah.">
+<style>
+:root{color-scheme:light;--hdr:#fff;--accent:#9DB8E8;--accentg:#9AD3B8;--accenty:#EBC585;--accentp:#BDB2E8;--rowl:#D9E1EB;--bg:#E6EBF2;--card:#fff;--line:#C0CBDA;--ink:#14213D;--ink2:#4A5A73;--brand:#2563EB;--brand-d:#1E4FC4;--head:#EAF0F7;--warn-bg:#FFF6E6;--warn-line:#EBCFA8;--ok:#1F7A4D}
+:root[data-theme=dark]{color-scheme:dark;--hdr:#1b212b;--accent:#4a6aa8;--accentg:#3f8a69;--accenty:#9a7a3a;--accentp:#7a6ab0;--rowl:#2b3442;--bg:#12161d;--card:#1b212b;--line:#343e4d;--ink:#e6eaf0;--ink2:#a3afc0;--brand:#3b72e6;--brand-d:#2f5fc8;--head:#232b37;--warn-bg:#33291a;--warn-line:#5c4724;--ok:#8fe0b1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;background:#0B1727;border-bottom:2px solid var(--line);padding:14px 20px}
+header img{width:40px;height:40px;border-radius:9px;display:block}.judul{color:#F9CA7C;font-weight:700;font-size:19px;letter-spacing:.2px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:20px}
+.card.g{border-top-color:var(--accentg)}.card.y{border-top-color:var(--accenty)}.card.p{border-top-color:var(--accentp)}
+h1{margin:0 0 6px;font-size:28px}h2{margin:0 0 10px;font-size:19px}
+p{margin:6px 0}.muted{color:var(--ink2);font-size:14px}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px;border:2px solid var(--brand)}
+.btn:hover{background:var(--brand-d)}
+.btn.o{background:var(--card);color:var(--ink);border-color:var(--line)}.btn.o:hover{background:var(--head)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+ol,ul{margin:8px 0 0;padding-left:22px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--head);text-align:left;padding:9px 10px}td{padding:9px 10px;border-top:2px solid var(--rowl);vertical-align:top}
+.banner{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:10px;padding:10px 14px;font-size:14px}
+details summary{cursor:pointer;font-weight:600}
+code{background:var(--head);padding:1px 6px;border-radius:5px;word-break:break-all}
+#tema{margin-left:auto;font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+footer{text-align:center;color:var(--ink2);font-size:13px;padding:0 16px 32px}
+img.ss{width:100%;height:auto;border:2px solid var(--line);border-radius:10px;margin-top:10px;display:block}.toc{columns:2;column-gap:24px}@media(max-width:600px){.toc{columns:1}}.tip{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Logo Kendata" width="40" height="40"><span class="judul">Kendata &middot; oleh Zelvara</span><nav aria-label="Menu halaman"><a href="index.html">Unduh</a></nav><button type="button" id="tema">Mode gelap</button></header>
+<section id='video' aria-label='Animasi cara memakai Kendata'>
+<style>
+.vp{position:relative;overflow:hidden;background:#0B1727;height:calc(100vh - 68px);min-height:520px;user-select:none;pointer-events:none}.vp::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:var(--pw,0%);background:#2563EB}
+.sc{position:absolute;inset:0;display:none;padding:4% 8%;color:#fff;font-size:clamp(14px,2.3vw,28px);flex-direction:column;justify-content:center;align-items:center}.sc>*{width:100%;max-width:34em}
+.sc.on{display:flex}
+.vp.pz .sc *{animation-play-state:paused!important}
+.sc h3{margin:0 0 .5em;font-size:1.5em;color:#F9CA7C}
+.sc .sub{opacity:.85;margin:0 0 .8em}
+.win{background:#fff;color:#14213D;border-radius:10px;border:2px solid #C0CBDA;border-top:4px solid #9DB8E8;padding:1em 1.2em}
+.win.g{border-top-color:#9AD3B8}.win.y{border-top-color:#EBC585}.win.p{border-top-color:#BDB2E8}
+.fld{display:flex;align-items:center;gap:.6em;margin:.35em 0;font-size:.95em}
+.fld b{flex:0 0 8em;font-weight:600;color:#4A5A73}
+.box{flex:1;border:2px solid #C0CBDA;border-radius:6px;padding:.25em .6em;min-height:1.7em;background:#F7F9FC;overflow:hidden;white-space:nowrap}
+.box span{display:inline-block;clip-path:inset(0 100% 0 0);animation:typ var(--t,1.2s) steps(var(--n,12)) forwards;animation-delay:var(--d,0s)}
+@keyframes typ{to{clip-path:inset(0 0 0 0)}}
+.fi{opacity:0;transform:translateY(14px);animation:fi .6s ease forwards;animation-delay:var(--d,0s)}
+@keyframes fi{to{opacity:1;transform:none}}
+.pop{opacity:0;transform:scale(.6);animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d,0s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.btnm{display:inline-block;background:#2563EB;color:#fff;font-weight:600;border-radius:8px;padding:.45em 1em;margin-top:.5em;animation:prs .35s ease forwards;animation-delay:var(--d,0s)}
+@keyframes prs{50%{transform:scale(.93);background:#1E4FC4}}
+.badge{display:inline-block;border-radius:999px;padding:.05em .7em;font-size:.8em;font-weight:700;background:#DDF3E7;color:#1F7A4D}
+.warn{background:#FFF6E6;border:2px solid #EBCFA8;color:#14213D;border-radius:8px;padding:.5em .8em;margin-top:.7em;max-width:34em}
+.row2{display:flex;gap:1.2em;align-items:flex-start;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr auto auto;gap:.2em 1.4em;font-size:.95em}
+.grid>*{padding:.25em 0;border-bottom:2px solid #D9E1EB}
+.grid .h{font-weight:700;background:#EAF0F7;padding:.3em .5em;border:0}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+.steps{display:flex;gap:.6em;margin-bottom:.8em;flex-wrap:wrap}
+.steps span{border:2px solid #4a6aa8;border-radius:999px;padding:.15em .9em;opacity:.35;animation:act .4s forwards;animation-delay:var(--d,0s)}
+@keyframes act{to{opacity:1;background:#2563EB;border-color:#2563EB}}
+.chips{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.8em}
+.chips span{background:#1b2a42;border:2px solid #4a6aa8;border-radius:999px;padding:.2em .9em}
+.bars{display:flex;align-items:flex-end;gap:.5em;height:7em;margin-top:.5em}
+.bars i{flex:1;background:#9DB8E8;border-radius:5px 5px 0 0;transform-origin:bottom;transform:scaleY(0);animation:gr .7s ease forwards;animation-delay:var(--d,0s);height:var(--h)}
+.bars i:last-child{background:#9AD3B8}
+@keyframes gr{to{transform:scaleY(1)}}
+.mid{margin:auto;text-align:center;max-width:none!important}
+.mid img{width:22%;max-width:130px;border-radius:22px}
+.mid h3{font-size:2.4em;margin:.2em 0}
+@media(max-width:700px){.vp{height:auto;min-height:calc(100vh - 68px)}.sc{position:relative;inset:auto;min-height:calc(100vh - 68px);font-size:14px;padding:18px;justify-content:flex-start}.bars{height:4.5em}.mid h3{font-size:2em}}
+@media(prefers-reduced-motion:reduce){.sc *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<div class='vp' id='vp'>
+<div class='sc'><div class='mid'><img class='pop' src='logo.png' alt=''><h3 class='fi' style='--d:.4s'>Kendata</h3><p class='fi sub' style='--d:.9s'>Catat penjualan, stok, dan laba toko &mdash; di komputer Anda.</p><div class='chips' style='justify-content:center'><span class='pop' style='--d:1.6s'>Tanpa internet</span><span class='pop' style='--d:2.1s'>Data tetap di komputer Anda</span><span class='pop' style='--d:2.6s'>Laporan otomatis</span></div></div></div>
+
+<div class='sc'><h3>1. Buat akun &amp; coba gratis</h3><div class='win fi'><div class='fld'><b>Nama toko</b><div class='box'><span style='--n:16;--d:.6s;--t:1.2s'>Toko Makmur Jaya</span></div></div><div class='fld'><b>Username</b><div class='box'><span style='--n:4;--d:2s;--t:.5s'>budi</span></div></div><div class='fld'><b>Sandi</b><div class='box'><span style='--n:9;--d:2.7s;--t:.8s'>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div></div><span class='btnm' style='--d:4s'>Buat Akun dan Mulai</span></div><div class='warn fi' style='--d:5.2s'>Klik <b>Coba gratis 7 hari</b>: semua fitur terbuka. Simpan <b>kode pemulihan</b> Anda.</div></div>
+
+<div class='sc'><h3>2. Tambah barang</h3><div class='win g fi'><div class='fld'><b>Nama barang</b><div class='box'><span style='--n:15;--d:.5s;--t:1.2s'>Gula Pasir 1 kg</span></div></div><div class='fld'><b>Stok awal</b><div class='box'><span style='--n:2;--d:1.9s;--t:.3s'>60</span></div></div><div class='fld'><b>Harga modal</b><div class='box'><span style='--n:6;--d:2.4s;--t:.6s'>14.000</span></div></div><div class='fld'><b>Harga jual</b><div class='box'><span style='--n:6;--d:3.2s;--t:.6s'>16.500</span></div></div><span class='btnm' style='--d:4.4s'>Simpan Barang</span></div><div class='row2'><div class='warn pop' style='--d:5.2s'>Laba per unit <b>Rp 2.500</b></div><div class='warn pop' style='--d:6s'>Harga modal = harga beli dari pemasok</div></div></div>
+
+<div class='sc'><h3>3. Barang masuk dari pemasok</h3><div class='win y fi'><div class='fld'><b>No. faktur</b><div class='box'><span style='--n:8;--d:.5s;--t:.8s'>FKT-0001</span></div></div><div class='grid fi' style='--d:1.6s'><div class='h'>Barang</div><div class='h'>Jumlah</div><div class='h'>Harga beli</div><div>Gula Pasir 1 kg</div><div class='num'>24</div><div class='num'>Rp 14.500</div></div><span class='btnm' style='--d:3.2s'>Simpan Barang Masuk</span></div><div class='row2' style='margin-top:.8em'><div class='warn pop' style='--d:4s'>Stok: <span class='num' data-count data-from='60' data-to='84' data-s='4' data-dur='1.5'>60</span></div><div class='warn pop' style='--d:4.6s'>Modal rata-rata: Rp <span class='num' data-count data-from='14000' data-to='14143' data-s='4.6' data-dur='1.5'>14.000</span></div></div><p class='sub fi' style='--d:6.4s'>Salah input? Klik <b>Batalkan</b> di Riwayat; stok dikembalikan.</p></div>
+
+<div class='sc'><h3>4. Catat penjualan harian</h3><div class='steps'><span style='--d:.3s'>Input</span><span style='--d:3s'>Cek Hasil</span><span style='--d:6.2s'>Proses &amp; Potong Stok</span></div><div class='win p'><div class='grid'><div class='h'>Barang</div><div class='h'>Jumlah</div><div class='h'>Status</div><div class='fi' style='--d:.8s'>Mie Instan Goreng</div><div class='num fi' style='--d:.8s'>15</div><div class='fi' style='--d:3.3s'><span class='badge'>Cocok</span></div><div class='fi' style='--d:1.4s'>Minyak Goreng 1 L</div><div class='num fi' style='--d:1.4s'>6</div><div class='fi' style='--d:3.5s'><span class='badge'>Cocok</span></div><div class='fi' style='--d:2s'>Kopi Sachet</div><div class='num fi' style='--d:2s'>30</div><div class='fi' style='--d:3.7s'><span class='badge'>Cocok</span></div></div><p class='fi' style='--d:4.4s;margin:.6em 0 0'>Estimasi omzet: <span class='num'>Rp <span data-count data-from='0' data-to='205500' data-s='4.4' data-dur='1.6'>0</span></span></p></div><div class='warn fi' style='--d:7s'>Stok berkurang otomatis. Salah? <b>Batalkan Import</b> di Riwayat. Bisa juga dari <b>Excel</b> atau <b>scan barcode</b>.</div></div>
+
+<div class='sc'><h3>5. Pengeluaran &amp; tutup kas</h3><div class='win y'><div class='grid' style='grid-template-columns:1fr auto'><div class='fi' style='--d:.4s'>Kas awal</div><div class='num fi' style='--d:.4s'>Rp 100.000</div><div class='fi' style='--d:1.3s'>+ Penjualan tunai</div><div class='num fi' style='--d:1.3s'>Rp 205.500</div><div class='fi' style='--d:2.2s'>&minus; Pengeluaran dari laci (listrik)</div><div class='num fi' style='--d:2.2s'>Rp 50.000</div><div class='fi' style='--d:3.3s'><b>Kas seharusnya</b></div><div class='num fi' style='--d:3.3s'>Rp 255.500</div></div></div><div class='row2' style='margin-top:.8em'><div class='warn pop' style='--d:4.6s'>Uang hasil hitung: <b>Rp 255.500</b></div><div class='warn pop' style='--d:5.6s'>Selisih: <b style='color:#1F7A4D'>Rp 0 (pas)</b></div></div></div>
+
+<div class='sc'><h3>6. Dashboard &amp; laporan</h3><div class='row2'><div class='win g' style='min-width:15em'><p style='margin:0;font-size:.9em'>Omzet</p><b class='num' style='font-size:1.4em'>Rp 205.500</b><p style='margin:.4em 0 0;font-size:.9em'>Laba kotor</p><b class='num' style='font-size:1.4em'>Rp 37.500</b><div class='bars'><i style='--h:35%;--d:.3s'></i><i style='--h:55%;--d:.5s'></i><i style='--h:45%;--d:.7s'></i><i style='--h:70%;--d:.9s'></i><i style='--h:60%;--d:1.1s'></i><i style='--h:85%;--d:1.3s'></i><i style='--h:100%;--d:1.5s'></i></div></div><div><p class='sub fi' style='--d:2.2s'>Laporan harian, mingguan, bulanan, tahunan, dan EBITDA:</p><div class='chips' style='flex-direction:column;align-items:flex-start'><span class='pop' style='--d:2.8s'>Unduh Excel</span><span class='pop' style='--d:3.6s'>Cetak Laporan PDF</span><span class='pop' style='--d:4.4s'>Kirim ke WA</span></div></div></div></div>
+
+<div class='sc'><div class='mid'><h3 class='fi'>Jangan lupa backup</h3><p class='fi sub' style='--d:.8s'>Pengaturan &rarr; <b>Backup Sekarang</b>, simpan salinan di flashdisk.</p><p class='fi sub' style='--d:1.8s'>Bantuan ada di tombol <b>Bantuan</b> dalam aplikasi atau lewat WhatsApp.</p><span class='btnm pop' style='--d:2.8s'>Unduh Kendata di kendata.zelvara.my.id</span></div></div>
+</div>
+<script>
+(function(){
+var vp=document.getElementById('vp'),sc=[].slice.call(vp.querySelectorAll('.sc')),dur=[6,9,9,10,10,8,9,6],cur=0,t=0,last=performance.now(),total=dur.reduce(function(a,b){return a+b},0);
+function fmt(n){return Math.round(n).toLocaleString('id-ID')}
+function go(i){cur=i;t=0;sc.forEach(function(x){x.classList.remove('on')});void vp.offsetWidth;sc[i].classList.add('on')}
+function upd(){var d=0;for(var k=0;k<cur;k++)d+=dur[k];vp.style.setProperty('--pw',((d+t)/total*100)+'%');[].forEach.call(sc[cur].querySelectorAll('[data-count]'),function(e){var f=+e.dataset.from,to=+e.dataset.to,p=Math.max(0,Math.min(1,(t-(+e.dataset.s))/(+e.dataset.dur)));e.textContent=fmt(f+(to-f)*p)})}
+function tick(n){var dt=(n-last)/1000;last=n;if(dt>1)dt=0;t+=dt;if(t>=dur[cur])go((cur+1)%sc.length);upd();requestAnimationFrame(tick)}
+go(0);requestAnimationFrame(tick);
+})();
+</script>
+</section>
+<main>
+<section class='card'><p><a href='index.html'>&larr; Kembali ke halaman unduhan</a></p><h1>Panduan Memakai Kendata</h1>
+<p>Panduan singkat untuk pemakaian sehari-hari: apa saja yang bisa dilakukan Kendata dan cara memakainya. Semua gambar memakai <b>data contoh</b>, bukan data toko sungguhan. Data toko Anda tersimpan hanya di komputer Anda.</p>
+<ol class='toc'><li><a href='#mulai'>Mulai: buat akun dan uji coba</a></li><li><a href='#barang'>Master Barang &amp; Stok</a></li><li><a href='#masuk'>Barang Masuk &amp; Opname</a></li><li><a href='#penjualan'>Input Penjualan (Excel, ketik, scan)</a></li><li><a href='#retur'>Retur Penjualan</a></li><li><a href='#subsidi'>Penjualan Subsidi</a></li><li><a href='#stb'>Surat Terima Barang</a></li><li><a href='#biaya'>Pengeluaran Toko</a></li><li><a href='#kas'>Tutup Kas Harian</a></li><li><a href='#dashboard'>Dashboard dan Laporan</a></li><li><a href='#pengaturan'>Pengaturan, Backup, dan Lisensi</a></li><li><a href='#tanya'>Pertanyaan umum</a></li></ol></section>
+<section class='card' id='mulai'><h2>1. Mulai: buat akun dan uji coba</h2><ol><li>Pasang Kendata lalu buka. Pertama kali muncul <b>Pengaturan Awal</b>: isi nama toko, username, dan sandi (minimal 8 karakter). <b>Simpan kode pemulihan</b> yang ditampilkan, hanya muncul sekali.</li>
+<li>Jawab <b>"Apakah toko Anda menjual barang subsidi?"</b>. Pilih Tidak bila tidak; menu subsidi disembunyikan dan bisa dinyalakan lagi di Pengaturan.</li>
+<li>Di kotak kuning klik <b>Coba gratis 7 hari</b> untuk membuka semua fitur (sekali per komputer). Setelah itu klik <b>Perpanjang</b> untuk berlangganan (QRIS atau e-wallet).</li>
+<li>Ingin mencoba tanpa mengisi data sendiri? Di layar masuk klik <b>Coba di Mode Latihan</b>: datanya contoh dan terpisah dari data toko.</li></ol>
+<div class='tip'>Tombol <b>Bantuan</b> di aplikasi menjawab pertanyaan umum dan bisa memandu langkah demi langkah di tiap menu.</div></section>
+<section class='card' id='barang'><h2>2. Master Barang &amp; Stok</h2><p>Daftar semua barang beserta stok, harga modal, dan harga jual.</p><ol><li>Klik <b>+ Tambah Barang</b>. Kode terisi otomatis.</li><li>Isi <b>Nama</b>, <b>Stok awal</b>, <b>Harga modal</b> (harga beli dari pemasok) dan <b>Harga jual</b>. Merek, kategori, rak, dan barcode boleh kosong.</li><li>Klik <b>Simpan Barang</b>, periksa ringkasan, lalu <b>Ya, Tambahkan</b>.</li></ol>
+<p>Harga modal penting agar laba dihitung benar. Barang tanpa modal ditandai peringatan. Stok menipis muncul di Dashboard.</p><img class='ss' src='panduan/barang.jpg' alt='Daftar barang' loading='lazy'></section>
+<section class='card' id='masuk'><h2>3. Barang Masuk &amp; Opname</h2><p>Dipakai saat barang datang dari pemasok, dan untuk mencocokkan stok dengan hitungan di rak.</p><ol><li>Isi <b>No. faktur</b> (pemasok boleh kosong).</li><li>Di tabel, ketik <b>kode atau barcode</b>, <b>jumlah</b>, dan <b>harga beli</b>. Nama terisi sendiri.</li><li>Klik <b>Simpan Barang Masuk</b> lalu <b>Ya, Simpan</b>. Stok bertambah dan harga modal dihitung ulang otomatis (rata-rata bergerak).</li><li>Salah input? Buka <b>Riwayat</b>, klik <b>Batalkan</b>: stok dan modal dikembalikan.</li></ol>
+<p><b>Opname</b>: hitung stok sebenarnya, isi angkanya, dan sistem mencatat selisihnya.</p><img class='ss' src='panduan/barang-masuk.jpg' alt='Barang masuk' loading='lazy'></section>
+<section class='card' id='penjualan'><h2>4. Input Penjualan</h2><p>Ada tiga cara, semuanya berakhir di layar <b>Cek Hasil</b> sebelum disimpan:</p>
+<ul><li><b>File Excel/CSV</b>: pilih berkas, kolom dikenali otomatis dan polanya diingat untuk berikutnya. Berkas dengan banyak sheet atau banyak tanggal bisa diimpor sekaligus.</li><li><b>Ketik Manual</b>: ketik kode barang dan jumlah; nama dan harga muncul sendiri. Punya pemindai barcode? Arahkan ke barang, tiap scan menambah satu baris.</li><li><b>Dari foto</b> (beta): hasil bacaan selalu bisa Anda periksa dan ubah.</li></ul>
+<ol><li>Di <b>Cek Hasil</b> lihat jumlah barang, perkiraan omzet, dan status tiap baris. Isi uang non-tunai bila ada.</li><li>Klik <b>Proses &amp; Potong Stok</b>. Stok berkurang otomatis.</li><li>Salah? Buka <b>Riwayat import</b> lalu <b>Batalkan Import</b>; stok dikembalikan.</li></ol>
+<div class='tip'>Unggah ulang Excel yang sama dengan data tambahan? Baris yang tanggal dan kode barangnya sudah tercatat otomatis <b>dilewati</b>; hanya baris baru yang diproses.</div><img class='ss' src='panduan/ketik-manual.jpg' alt='Ketik manual' loading='lazy'></section>
+<section class='card' id='retur'><h2>5. Retur Penjualan</h2><p>Pembeli mengembalikan barang: buka <b>Retur Penjualan</b>, pilih transaksi atau barangnya, isi jumlah yang dikembalikan, simpan. Stok bertambah kembali dan omzet menyesuaikan. HPP (modal) tetap memakai nilai saat barang dijual.</p></section>
+<section class='card' id='subsidi'><h2>6. Penjualan Subsidi</h2><p>Menu ini muncul bila fitur subsidi menyala (Pengaturan → Barang Subsidi).</p><ol><li>Isi tanggal, <b>nama pembeli</b>, serta <b>NIK atau No. KK</b>. Cukup salah satu.</li><li>Ketik kode barang subsidi dan jumlah, lalu <b>Simpan Penjualan Subsidi</b>.</li></ol>
+<p>Aplikasi memantau <b>batas beli</b> per pembeli. Daftar <b>Data Warga Pembeli Subsidi</b> tampil urut abjad lengkap dengan barang yang dibeli, jumlahnya, dan status melewati batas atau belum. Penjualan dari Excel tanpa NIK/KK tetap tersimpan sebagai <b>"Belum dirinci"</b> dan bisa dirinci kemudian. Data pembeli hanya ada di komputer ini.</p></section>
+<section class='card' id='stb'><h2>7. Surat Terima Barang</h2><p>Membuat surat terima barang dua salinan dalam satu lembar A4: isi bagian atas dan tabel barang (sampai 9 baris), unggah logo mitra sekali saja, lalu <b>Unduh PDF</b> atau cetak. Tanda tangan dibiarkan kosong untuk ditandatangani basah, hanya nama yang terisi. Surat tersimpan sehingga bisa <b>Diubah</b>, <b>Disalin</b> untuk agen yang sama, atau dihapus.</p></section>
+<section class='card' id='biaya'><h2>8. Pengeluaran Toko</h2><p>Klik <b>+ Catat Pengeluaran</b>, pilih kategori (listrik, gaji, sewa, dll.), isi jumlah dan keterangan, lalu pilih <b>Dibayar dari</b>: <b>Dari laci</b> (mengurangi kas saat Tutup Kas), <b>Dibayar atasan</b>, atau <b>Lain-lain</b>. Biaya otomatis masuk ke laporan laba rugi.</p></section>
+<section class='card' id='kas'><h2>9. Tutup Kas Harian</h2><ol><li>Buka <b>Tutup Kas Harian</b>: kas awal, penjualan tunai, dan pengeluaran dari laci sudah terisi. <b>Kas seharusnya</b> = kas awal + penjualan tunai − pengeluaran dari laci.</li><li>Isi shift, nama kasir, dan <b>uang hasil hitung</b> di laci. <b>Selisih</b> langsung terlihat; bila ada, isi keterangan.</li><li>Isi <b>setoran ke atasan</b>, klik <b>Simpan Draf</b>, lalu <b>Selesaikan</b> bila sudah final.</li></ol><img class='ss' src='panduan/tutup-kas.jpg' alt='Tutup kas' loading='lazy'></section>
+<section class='card' id='dashboard'><h2>10. Dashboard dan Laporan</h2><p><b>Dashboard Analisis</b> menampilkan omzet, laba, barang terjual, stok menipis, tren, dan barang terlaris (Pareto).</p>
+<p><b>Laporan</b>: pilih Harian, Mingguan, Bulanan, Tahunan, EBITDA, atau Detail per Barang. Tersedia <b>Unduh Excel</b>, <b>Cetak Laporan PDF</b>, dan <b>Kirim ke WA</b> (membuka WhatsApp dengan ringkasan; Anda sendiri yang menekan Kirim).</p><img class='ss' src='panduan/laporan.jpg' alt='Laporan harian' loading='lazy'></section>
+<section class='card' id='pengaturan'><h2>11. Pengaturan, Backup, dan Lisensi</h2><ul><li><b>Backup</b>: aplikasi membuat cadangan otomatis harian. Tetap klik <b>Backup Sekarang</b> secara rutin dan simpan salinannya di flashdisk.</li><li><b>Pulihkan</b>: pilih berkas cadangan; aplikasi membuat cadangan otomatis dulu sebelum memulihkan.</li><li><b>Lisensi</b>: lihat status dan tanggal berlaku, <b>Perpanjang</b> kapan saja. Bila langganan berakhir ada masa tenggang 7 hari, lalu aplikasi menjadi baca-saja: data tetap aman, bisa dilihat, diekspor, dan di-backup.</li><li><b>Pengguna</b>: kepala toko mengatur akun kasir dan pengurus dengan hak akses berbeda.</li><li><b>Pembaruan</b>: aplikasi menawarkan versi baru sendiri; backup otomatis dibuat sebelum data dimigrasi.</li></ul></section>
+<section class='card' id='tanya'><h2>12. Pertanyaan umum</h2><details><summary>Apakah perlu internet?</summary><p>Tidak. Internet hanya dipakai untuk pembayaran langganan dan pemeriksaan pembaruan. Data penjualan, stok, dan biaya tidak pernah dikirim.</p></details>
+<details><summary>Salah mencatat penjualan, bagaimana?</summary><p>Buka Riwayat import lalu Batalkan Import. Stok dikembalikan dan tercatat di log. Data transaksi tidak dihapus permanen.</p></details>
+<details><summary>Lupa sandi?</summary><p>Pakai kode pemulihan di layar masuk. Bila hilang juga, hubungi penjual lewat WhatsApp untuk token reset; data toko tidak berubah.</p></details>
+<details><summary>Pindah ke komputer lain?</summary><p>Satu lisensi untuk satu komputer. Backup data di komputer lama, hubungi penjual untuk pindah lisensi, lalu pulihkan backup di komputer baru.</p></details>
+<p class='muted'>Butuh bantuan lain? Gunakan tombol WhatsApp di <a href='index.html'>halaman unduhan</a>.</p></section>
+</main>
+<footer><p><a href="panduan.html">Panduan</a> &middot; <a href="syarat-privasi.html">Syarat dan Privasi</a> &middot; <a href="lisensi.html">Lisensi dan Hak Cipta</a> &middot; <a href="pihak-ketiga.html">Pihak Ketiga</a></p><a href="https://zelvara.my.id/">Zelvara</a> &middot; <a href="mailto:zelvara.apps@gmail.com">zelvara.apps@gmail.com</a> &middot; &copy; 2026 Zelvara &middot; Kendata</footer>
+<script>function l(){document.getElementById('tema').textContent=document.documentElement.dataset.theme==='dark'?'Mode terang':'Mode gelap'}document.getElementById('tema').onclick=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}l()};l();</script>
+</body>
+</html>
