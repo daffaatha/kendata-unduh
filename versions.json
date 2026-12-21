@@ -1,6 +1,14 @@
 {
  "versions": [
   {
+   "version": "1.0.11",
+   "date": "2026-12-21T15:54:26Z",
+   "size": 137490279,
+   "notes": "Tampilan lebih sederhana: menu dikelompokkan, kartu Tugas Hari Ini, tombol Lainnya, mode menu sederhana, nama menu Daftar Barang dan Stok Masuk & Cek Stok.",
+   "url": "https://github.com/daffaatha/kendata-rilis/releases/download/v1.0.11/Kendata_1.0.11_x64-setup.exe",
+   "sha256": "0a0a0f491a26cfbd4953a66e4172f16dd3793b99440f925f1a8ef0b376820e59"
+  },
+  {
    "version": "1.0.10",
    "date": "2026-12-19T11:09:44Z",
    "size": 137490784,
