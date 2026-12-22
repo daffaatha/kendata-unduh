@@ -243,8 +243,8 @@ frame(0);requestAnimationFrame(tick);
 <main>
   <section class="card p" id="video">
     <h2>Video penggunaan aplikasi</h2>
-    <p>Tonton singkat cara memakai Kendata langsung dari layar aplikasinya: ringkasan Dashboard, tambah barang, barang masuk, input penjualan, pengeluaran, tutup kas, laporan, dan cara berlangganan.</p>
-    <video controls preload="metadata" playsinline style="width:100%;max-width:880px;border-radius:12px;border:2px solid var(--line);background:#1F3A68"><source src="media/kendata-penggunaan.mp4?v=1011" type="video/mp4">Peramban Anda belum mendukung pemutar video.</video>
+    <p>Cara memakai Kendata langsung dari layar aplikasinya: Dashboard, input penjualan, barang dan stok, penjualan subsidi, laporan, pengaturan, dan cara berlangganan.</p>
+    <video id="vpandu" controls muted loop playsinline preload="none" poster="media/kendata-penggunaan.jpg" style="width:100%;max-width:880px;aspect-ratio:16/9;border-radius:12px;border:2px solid var(--line);background:#1F3A68"><source src="media/kendata-penggunaan.mp4?v=1012" type="video/mp4">Peramban Anda belum mendukung pemutar video.</video>
   </section>
 
   <section class="card" id="unduh">
@@ -444,6 +444,28 @@ f.addEventListener('submit',function(e){
   go.disabled=true;go.textContent='Memproses...';
   j('/v1/web/invoices',{device:dev,plan:$('bplan').value,method:$('bmet').value,voucher_code:$('bvou').value.trim()||null}).then(function(inv){render(inv,dev)}).catch(function(x){show(x.message)}).then(function(){go.disabled=false;go.textContent='Buat tagihan'});
 });
+})();
+</script>
+<button id="musik" type="button" aria-pressed="false" style="position:fixed;right:16px;bottom:16px;z-index:50;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #9DB8E8;background:#fff;color:#1F3A68;font:700 14px 'Segoe UI',system-ui,sans-serif;box-shadow:0 8px 20px rgba(15,23,42,.18);cursor:pointer">&#9834; Musik: mati</button>
+<audio id="lagu" src="media/musik.mp3" loop preload="none"></audio>
+<script>
+(function(){
+  var b=document.getElementById('musik'),a=document.getElementById('lagu'),v=document.getElementById('vpandu');
+  var mau=true;try{mau=localStorage.getItem('kd-musik')!=='mati'}catch(e){}
+  a.volume=.35;
+  function label(){var h=!a.paused;b.textContent='\u266A Musik: '+(h?'nyala':'mati');b.setAttribute('aria-pressed',h)}
+  function main(){var p=a.play();if(p)p.catch(label)}
+  a.addEventListener('play',label);a.addEventListener('pause',label);
+  // Peramban melarang suara berbunyi sendiri: musik mulai pada klik/sentuhan/tombol pertama.
+  var awal=['click','touchend','keydown'];
+  function mulai(e){awal.forEach(function(n){document.removeEventListener(n,mulai)});if(mau&&e.target!==b)main()}
+  awal.forEach(function(n){document.addEventListener(n,mulai)});
+  b.addEventListener('click',function(){mau=a.paused;try{localStorage.setItem('kd-musik',mau?'nyala':'mati')}catch(e){}if(mau)main();else a.pause()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else if(mau&&a.currentTime>0)main()});
+  // Video (tanpa suara) berputar terus selagi terlihat; diunduh baru saat terlihat.
+  if(v&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(x){if(x[0].isIntersecting){v.muted=true;var p=v.play();if(p)p.catch(function(){})}else v.pause()},{threshold:.35}).observe(v);
+  }
 })();
 </script>
 </body>
