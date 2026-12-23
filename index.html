@@ -14,7 +14,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
 header{display:flex;align-items:center;gap:12px;background:#0B1727;border-bottom:2px solid var(--line);padding:14px 20px}
 header img{width:40px;height:40px;border-radius:9px;display:block}.judul{color:#F9CA7C;font-weight:700;font-size:19px;letter-spacing:.2px}
-main{max-width:880px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:18px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+main code{overflow-wrap:anywhere}
 .card{background:var(--card);border:2px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:20px}
 .card.g{border-top-color:var(--accentg)}.card.y{border-top-color:var(--accenty)}.card.p{border-top-color:var(--accentp)}
 h1{margin:0 0 6px;font-size:28px}h2{margin:0 0 10px;font-size:19px}
@@ -31,6 +32,8 @@ details summary{cursor:pointer;font-weight:600}
 code{background:var(--head);padding:1px 6px;border-radius:5px;word-break:break-all}
 #tema{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
 header nav{margin-left:auto}header nav a{color:#fff;font-weight:600;text-decoration:none;padding:7px 10px;border-radius:8px}header nav a:hover{background:#1b2a42}
+/* HP: menu turun ke baris kedua supaya halaman tidak melebar ke samping */
+@media(max-width:600px){header{flex-wrap:wrap;gap:10px;padding:10px 14px}header #tema{margin-left:auto}header nav{order:3;width:100%;margin:0;display:flex;justify-content:space-between}}
 html{scroll-behavior:smooth}#harga,#cara-berlangganan{scroll-margin-top:12px}
 .paket{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:12px}
 .paket .kartu{background:var(--card);border:2px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:16px;display:flex;flex-direction:column}
@@ -223,7 +226,7 @@ function cam(t){var j=0;while(j<KF.length-2&&t>KF[j+1].t)j++;var a=KF[j],b=KF[j+
  return{x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:z,r:a.r+(b.r-a.r)*e}}
 var els=[].slice.call(vp.querySelectorAll('[data-c]')).map(function(e){var c=+e.dataset.c;return{e:e,at:TS[c]+ +e.dataset.r,type:e.dataset.type,sp:+e.dataset.sp||16,tap:e.dataset.tap?TS[c]+ +e.dataset.tap:null,cnt:e.hasAttribute('data-count'),f:+e.dataset.from,to:+e.dataset.to,d:+e.dataset.dur}});
 function fmt(n){return Math.round(n).toLocaleString('id-ID')}
-function frame(t){var W=vp.clientWidth,H=vp.clientHeight,base=Math.min(W/820,H/580),k=cam(t);
+function frame(t){var W=vp.clientWidth,H=vp.clientHeight,base=Math.min(W/(W<600?1160:820),H/580),k=cam(t);
  world.style.transform='translate('+W/2+'px,'+H/2+'px) scale('+base*k.z+') rotate('+k.r+'deg) translate('+(-k.x)+'px,'+(-k.y)+'px)';
  decor.style.transform='translate('+W/2+'px,'+H/2+'px) scale('+base*Math.pow(k.z,.6)+') rotate('+k.r*.5+'deg) translate('+(-k.x*.55)+'px,'+(-k.y*.55)+'px)';
  els.forEach(function(o){var on=t>=o.at;if(on!==o.e.classList.contains('in'))o.e.classList.toggle('in',on);
